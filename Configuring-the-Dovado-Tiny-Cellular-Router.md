@@ -13,4 +13,5 @@
   - Click the `Save Settings` button
 * Select `Modem` from the sidebar and `Modem Settings` from the top bar.  Verify that the Access Point Name setting from the wizard is shown. If not, uncheck `My service does not require APN` and fill in the Access Point Name.  Click the `Save Settings` button.
 * Select `Restart` from the sidebar and click the `Restart` button.
+* Note that the router will often take 2 to 3 minutes to connect to the Internet (solid light on modem) even though the web interface to the router is available within about one minute.
 * The Setup process is complete.
