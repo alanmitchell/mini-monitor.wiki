@@ -10,3 +10,7 @@
   - For `IP Address 2` type in `4.2.2.2`
   - For the `Interval` type in `15` minutes
   - For `Failure Handling` select `Redial and Restart`
+  - Click the `Save Settings` button
+* Select `Modem` from the sidebar and `Modem Settings` from the top bar.  Verify that the Access Point Name setting from the wizard is shown. If not, uncheck `My service does not require APN` and fill in the Access Point Name.  Click the `Save Settings` button.
+* Select `Restart` from the sidebar and click the button to restart the router.
+* The Setup process is complete.
