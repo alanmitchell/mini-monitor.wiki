@@ -10,7 +10,7 @@ And the Parts list is:
 
 * **J1**: 5.5/2.1mm Barrel Jack, [Sparkfun PRT-10811](https://www.sparkfun.com/products/10811).  A 5VDC power supply plugs into this jack to power the one-wire sensors that require power.  Current demands are less than 100 mA.  A power supply separate from the Raspberry Pi supply was necessary in many situations due to transients and noise collected on the sensor power line that interfered with the operation of USB peripherals and the Pi.
 
-* **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325).  This component absorbs transients on the line powering 1-wire sensors.
+* **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325).  This component absorbs transients on the line powering the 1-wire sensors.
 
 Here is a picture of the stripboard version of this circuit:
 [[images/onewire_stripboard.jpg]]
