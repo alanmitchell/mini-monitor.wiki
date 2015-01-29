@@ -10,4 +10,8 @@ And the Parts list is:
 
 * **J1**: 5.5/2.1mm Barrel Jack, [Sparkfun PRT-10811](https://www.sparkfun.com/products/10811)
 
-* **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325)
+* **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325).  This component absorbs transients on the line powering 1-wire sensors.
+
+Here is a picture of the stripboard version of this circuit:
+[[images/onewire_stripboard.jpg]]
+
