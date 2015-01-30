@@ -6,8 +6,8 @@
 * Log back into the router with the new password.
 * Go to the [Dovado Firmware Page](http://www.dovado.com/en/support/firmware) and determine the latest firmware version for the router.  On the Home page of the Router setup, the firmware installed on the router is listed.  If this is not the most recent, go to the Upgrade menu choice on the sidebar and go through the upgrade process for the router.  This is not essential if the installed firmware on the router is **at least version 7.3.4**.
 * Select `Internet` from the sidebar and `Connection Tracker` from the top menu bar.  Check the box to Enable the Connection Tracker.
-  - For `IP Address 1` type in `8.8.8.8`
-  - For `IP Address 2` type in `4.2.2.2`
+  - For `IP Address 1` type in `8.8.8.8` (a Google DNS server)
+  - For `IP Address 2` type in `4.2.2.2` (a Level-3 DNS server)
   - For the `Interval` type in `15` minutes
   - For `Failure Handling` select `Redial and Restart`
   - Click the `Save Settings` button
