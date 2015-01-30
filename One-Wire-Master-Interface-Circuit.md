@@ -13,5 +13,5 @@ And the Parts list is:
 * **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325).  This component absorbs transients on the line powering the 1-wire sensors.
 
 Here is a picture of the stripboard version of this circuit:
-[[images/onewire_stripboard.jpg|frame|alt=One-Wire Interface, Stripboard Version]]
+[[images/onewire_stripboard.jpg]]
 
