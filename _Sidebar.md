@@ -1,8 +1,8 @@
 #[[Home|Home]]
 
-##[[Software|Software Introduction]]
+##[[Software|Software]]
 
-##[[Hardware|Hardware Introduction]]
+##[[Hardware|Hardware]]
 
 ##[[Developers|Developer-Introduction]]
 

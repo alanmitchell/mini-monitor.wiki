@@ -19,11 +19,11 @@ The software design is flexible and allows for the easy addition of other data s
 
 This Wiki holds the documentation for the software.  The documentation is divided into three main sections, described below and available on the sidebar menu on the righthand side of this screen.
 
-## [[Software|Software-Introduction]]
+## [[Software|Software]]
 
 This section contains documentation for users who wish to install, configure and use the Mini-Monitor software on a Raspberry Pi computer.
 
-## [[Hardware|Hardware-Introduction]]
+## [[Hardware|Hardware]]
 
 This section gives details about the hardware and required interconnection used to create a Mini-Monitor system, including:
 

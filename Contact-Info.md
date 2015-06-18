@@ -1,4 +1,4 @@
-The Alaska Housing Finance Corporation funded the development of the Mini-Monitor.  The primary contact for the project is:
+The Alaska Housing Finance Corporation funded the development of the Mini-Monitor software.  The primary contact for the project is:
 
 Scott Waterman  
 [[Alaska Housing Finance Corporation|http://www.ahfc.us/]]  
