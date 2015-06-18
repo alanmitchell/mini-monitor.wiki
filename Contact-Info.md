@@ -1,11 +1,11 @@
-The Alaska Housing Finance Corporation funded the development of BMON.  The primary contact for the project is:
+The Alaska Housing Finance Corporation funded the development of the Mini-Monitor.  The primary contact for the project is:
 
 Scott Waterman  
 [[Alaska Housing Finance Corporation|http://www.ahfc.us/]]  
 Email: swaterman at ahfc.us  
 Phone:  (907) 330-8195
 
-The primary software developer of the BMON application is:
+The primary software developer of the Mini-Monitor application is:
 
 Alan Mitchell  
 [[Analysis North|http://analysisnorth.com]]  

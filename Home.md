@@ -19,11 +19,11 @@ The software design is flexible and allows for the easy addition of other data s
 
 This Wiki holds the documentation for the software.  The documentation is divided into three main sections, described below and available on the sidebar menu on the righthand side of this screen.
 
-## [[Software|Software Introduction]]
+## [[Software|Software-Introduction]]
 
 This section contains documentation for users who wish to install, configure and use the Mini-Monitor software on a Raspberry Pi computer.
 
-## [[Hardware|Hardware Introduction]]
+## [[Hardware|Hardware-Introduction]]
 
 This section gives details about the hardware and required interconnection used to create a Mini-Monitor system, including:
 
@@ -36,7 +36,7 @@ This section gives details about the hardware and required interconnection used 
 - Sources for 1-wire temperature and Motor Sensors
 - Cases for enclosing the Mini-Monitor hardware
 
-## [[Developers|Developer Introduction]]
+## [[Developers|Developer-Introduction]]
 
 This section provides documentation for developers who want to modify the code of the Mini-Monitor system.  The source code of the project is internally documented with comments, but the documentation in this Wiki explains the overall structure of the application.  The GitHub repository holding the source code is [located here](../).
 
