@@ -1,1 +1,1 @@
-Welcome to the mini-monitor wiki!!
+Welcome to the mini-monitor wiki!
