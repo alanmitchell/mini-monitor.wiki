@@ -6,7 +6,7 @@ Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this software except in compliance with the License,
 as described in the [LICENSE.md file](LICENSE.md).
 
-The Mini-Monitor software is data acquisition software that runs on a [Raspberry Pi computer](https://www.raspberrypi.org/).  It is designed to post the collected data to the [BMON web-based sensor reading database and analysis software](../../../bmon).  The Mini-Monitor software has the ability to collect data from a number of different sources, including:
+The Mini-Monitor software is data acquisition software that runs on a [Raspberry Pi computer](https://www.raspberrypi.org/).  It is designed to post the collected data to the [BMON web-based sensor reading database and analysis software](../../bmon).  The Mini-Monitor software has the ability to collect data from a number of different sources, including:
 
 - [Maxim DS18B20 1-Wire Temperature Sensors](http://www.maximintegrated.com/en/products/analog/sensors-and-sensor-interface/DS18B20.html)
 - Sensors utilizing the [Maxim DS2406 1-Wire chip](http://www.maximintegrated.com/en/products/digital/memory-products/DS2406.html) to sense the On/Off state of a device.  [Analysis North](http://analysisnorth.com) sells a special easily-installed motor sensor utilizing this chip that can interface to the Mini-Monitor through a 1-Wire network.
