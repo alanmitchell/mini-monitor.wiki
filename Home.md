@@ -42,6 +42,6 @@ This section provides documentation for developers who want to modify the code o
 
 ## [[Contact Info]]
 
-Contact information for key BMON personnel and developers is available here.
+Contact information for key Mini-Monitor personnel and developers is available here.
 
 
