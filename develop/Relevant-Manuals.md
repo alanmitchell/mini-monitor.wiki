@@ -1,6 +1,6 @@
-* [Manual for One-Wire Master module](manuals/ha7s_one-wire_master.pdf), Embedded Data Systems HA7S
+* [[Manual for One-Wire Master module|manuals/ha7s_one-wire_master.pdf]], Embedded Data Systems HA7S
 
-* [AERCO BMS II Boiler Manual](manuals/aerco_bmsII_manual.pdf)
+* [[AERCO BMS II Boiler Manual|manuals/aerco_bmsII_manual.pdf]]
 
 * [AERCO Modbus Manual](manuals/aerco_modbus.pdf)
 
