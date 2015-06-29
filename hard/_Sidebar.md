@@ -1,4 +1,4 @@
 #[[Home|Home]] > [[Hardware]]
 - [[Overview|Hardware]]
 - [[Configuring the Dovado Tiny Cellular Router]]
-- [[One Wire Master Interface Circuit]]
+- [[USB to 1-Wire Circuit|One Wire Master Interface Circuit]]
