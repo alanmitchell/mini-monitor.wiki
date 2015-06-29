@@ -25,16 +25,7 @@ This section contains documentation for users who wish to install, configure and
 
 ## [[Hardware|Hardware]]
 
-This section gives details about the hardware and required interconnection used to create a Mini-Monitor system, including:
-
-- Raspberry Pi Computer and associated power supply and case.
-- Cellular Routers for providing Internet access to the Mini-Monitor
-    - USB Cellular modems for use with the Cellular Router or for direct connection to the Raspberry Pi.
-- USB-to-RS485 converters for interfacing to Burnham Boilers
-- USB-to-Serial converters for interfacing to AERCO boilers and the DG-700 pressure gauge.
-- USB-to-1-wire Master controllers for interfacing to 1-wire temperature and state sensors.
-- Sources for 1-wire temperature and Motor Sensors
-- Cases for enclosing the Mini-Monitor hardware
+This section gives details about the hardware components and assembly required to create a Mini-Monitor system.
 
 ## [[Developers|Developer-Introduction]]
 
