@@ -47,4 +47,10 @@ The power supply is a wall plug-in type, as shown in the picture below:
 
 [[images/ps1_supply.jpg]]
 
-We particularly like this [Adafruit 5V 2A power supply](http://www.adafruit.com/products/1995) because it is designed to put out 5.1 VDC, which is still within specification for the USB voltage range.  Because the relatively high current draw of the 
+We particularly like this [Adafruit 5V 2A power supply](http://www.adafruit.com/products/1995) because it is designed to put out 5.1 VDC, which is still within specification for the USB voltage range.  Because the relatively high current draw of the Raspberry Pi and Tiny router, voltage drop occurs between the power supply and the power-consuming devices.  By starting at a slightly higher 5.1 VDC, the voltage at the devices will stay above minimum requirements.
+
+In order to share the power supply between the Raspberry Pi and the Dovado Tiny router, a Y-splice was made to feed power to both devices.  The power connector for the Tiny router was clipped off the Australian-format power supply and spliced into the Adafruit supply cable, as shown in the picture below.
+
+[[images/ps1_y_junction.jpg]]
+
+This junction occurs inside the Mini-Monitor enclosure, so one cable extends out of the enclosure to the power supply unit.  The snap-on ferrite core is shown in the picture, snapping onto the trunk line back to the power supply.
