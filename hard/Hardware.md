@@ -88,5 +88,5 @@ Here is a picture of the CAT-5/6 patch cable with the RJ45/DB9 Adapter at one en
 
 [[images/aerco_cable.jpg]]
 
-For more information of the RS232 interface of the AERCO BMS II Boiler manager, see the [BMS II Manual](../develop/manuals/aerco_bmsII_manual.pdf).  The default RS232 settings for the BMS II are appropriate for use with the Mini-Monitor.
+For more information of the RS232 interface of the AERCO BMS II Boiler manager, see the [BMS II Manual](../wiki/develop/manuals/aerco_bmsII_manual.pdf).  The default RS232 settings for the BMS II are appropriate for use with the Mini-Monitor.
 
