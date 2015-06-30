@@ -8,13 +8,13 @@ The picture below shows an assembled version of the Mini-Monitor.  Not all compo
 
 The rest of this document provides additional detail on the components that make up the Mini-Monitor and provides additional hardware assembly detail.  Software configuration issues are documented elsewhere in this Wiki.
 
-## Part CO1, Raspberry Pi B+ Computer
+### Part CO1, Raspberry Pi B+ Computer
 
 This is a small Linux computer, available from many different sources.  Here is the [[product website|https://www.raspberrypi.org/]].  The Mini-Monitor will work with the orignal model B, but the model B+ has a more stable internal power system, more USB ports, and a more reliable SD card connector.  The software for the Mini-Monitor has **not** been tested on the new model Raspberry Pi 2 model B.  The SD Card image provided for the Mini-Monitor will not work with that model, as the operating system configuration is slightly different.
 
 We have been using a simple plastic case for the Pi, many are available and suitable.  The model B+ Pi takes a micro-SD card, and the Mini-Monitor SD card images are meant to fit on an **8 GB micro-SD Card**.  We have typically used cards made by SanDisk.
 
-## Part CR1, Dovado Tiny Cellular Router
+### Part CR1, Dovado Tiny Cellular Router
 
 The Mini-Monitor system needs access to the Internet to post the data collected by the system.  There are a number of options possible for Internet access including:
 
@@ -28,6 +28,23 @@ The cellular router shown in the diagram and picture above is a Dovado Tiny rout
 
 For details on configuring the Dovado Tiny router, please see this article: [[Configuring the Dovado Tiny Cellular Router]].
 
-## Part CM1, USB Cell Modem
+### Part CM1, USB Cell Modem
 
-XYZ
+Cellular routers like the Dovado Tiny described above require a separate USB cellular modem in order to operate.  Part CM1 in the above diagram and picture show one such model.  The cellular modem is the radio device that actually communicates with the mobile wireless network and provides a digital interface for that communication.  We have found the following combinations of USB cellular modems and Dovado Tiny firmwares to be reliable:
+
+- Huawei E173u-6 3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.
+- Sierra Wireless 313U 4G LTE/3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.  Although, our operating time with this combination is relatively limited.  We sometimes found that 2G/3G signal strength was insufficient, and a 4G LTE modem was required.
+
+For the GCI mobile wireless network, which serves many rural Alaskan sites, the cellular modem needs to support the 850 MHz and 1900 MHz frequency bands for 2G (EDGE, GPRS) and 3G (UMTS, HSPA) service.  If the cellular modem supports 4G LTE, it needs to support the LTE AWS Band 4 frequencies, as this is where GCI operates.
+
+As disucssed in the [Design Guidelines Report](../../bmon/wiki/reports/monitoring_system_design_guidelines.pdf), the [Option Cloudgate cellular router](http://www.option.com/#secondPage) has proven to be more reliable than the Dovado Tiny and it has a cellular modem built in; however, it is physically larger and more expensive.
+
+### Part PS1, Power Supply for Raspberry Pi and Dovado Tiny Router
+
+The Power Supply PS1 is used for the Raspberry Pi and for the Dovado Tiny Router.  As mentioned above, it is also possible to provide a separate power supply for the Tiny router, requiring an extra AC outlet on the surge protector and an additional Ferrite core (discussed later) for further surge protection.
+
+The power supply is a wall plug-in type, as shown in the picture below:
+
+[[images/ps1_supply.jpg]]
+
+We particularly like this [Adafruit 5V 2A power supply](http://www.adafruit.com/products/1995) because it is designed to put out 5.1 VDC, which is still within specification for the USB voltage range.  Because the relatively high current draw of the 
