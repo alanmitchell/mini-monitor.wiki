@@ -8,6 +8,12 @@ Each of these three steps is described in more detail in the following sections.
 
 ### Download and Install Mini-Monitor SD Card Image
 
+The Raspberry Pi uses an SD card as a solid-state drive for storage of the operating system and all programs and user data.  We have made a complete image of the SD card containing the Raspian Operating System and the entire Mini-Monitor software application.  You can download a Zipped version of this image from the link below.  The file is about 1 GB in size so will take some time to download.
+
+[Mini-Monitor SD Card Image (1GB)](http://analysisnorth.com/mini_monitor/mini_monitor_sd.zip)
+
+First unzip the file to extract a '.img' file, which is the SD card image. Use the [instructions here](https://www.raspberrypi.org/documentation/installation/installing-images/) under the "WRITING AN IMAGE TO THE SD CARD" heading to write the image to an 8 GB micro-SD card, if you are using a Raspberry Pi B+ or a standard 8 GB SD card for the older model B Pi.
+
 ### Configure Settings File for your Application
 
 ### Upgrade Mini-Monitor Software to Newest Release
