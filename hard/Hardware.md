@@ -54,3 +54,39 @@ In order to share the power supply between the Raspberry Pi and the Dovado Tiny 
 [[images/ps1_y_junction.jpg]]
 
 This junction occurs inside the Mini-Monitor enclosure, so one cable extends out of the enclosure to the power supply unit.  The snap-on ferrite core is shown in the picture, snapping onto the trunk line back to the power supply.
+
+### Parts F1 - F5, Snap-on Ferrite Cores
+
+Mechanical rooms are electrically noisy environments.  Providing surge and noise suppression on cables connecting to the Mini-Monitor is helpful to ensure reliable operation.  One easy addition to cables that help address this problem are snap-on ferrite core filters.  There are five shown in the system diagram above, and they should be mounted in or very close to the Mini-Monitor enclosure.
+
+**F1 and F5** fit on the two different power supply cables.  The power cables are relatively small, and we use **Laird-Signal Integrity Products model 28A0350-0B2** for this application, available from [Digi-Key](http://www.digikey.com/product-search/en?x=0&y=0&lang=en&site=us&keywords=240-2233).
+
+Ferrite cores **F2 - F4** fit on CAT-5/6 type cables and require a larger inner diameter.  For this application we use **Laird-Signal Integrity Products model 28A2025-0A2**, also available from [Digi-Key](http://www.digikey.com/product-search/en?KeyWords=240-2075&WT.z_header=search_go).
+
+### Burnham Alpine Boiler Interface, Parts CV1 and J1
+
+If you are collecting data from a Burnham Alpine Boiler using the Sage 2.1 controller, you need to connect parts CV1, a USB-to-RS485 converter, and J1, a punch-down RJ45 jack.  The boiler controller has a MODBUS RS485 interface that is accessed through a standard RJ45 jack on the side of the boiler.  For CV1, we use the [EKM Blink - RS-485 to USB Converter](http://www.ekmmetering.com/ekm-blink-rs-485-to-usb-converter.html), available direct from EKM Metering or on Ebay.  If you choose to substitute a different USB-to-RS485 converter, it must utilize an FTDI converter chip to work with the Mini-Monitor software.
+
+The EKM Blink RS485 converter has screw terminal connections.  The cable to the Burnham boiler is a conventional CAT-5 or CAT-6 patch cable with RJ45 connectors on each end.  To allow for an RJ45 connection at the Mini-Monitor, we use a punch down RJ45 jack such as the [Monoprice Surface Mount Box Cat6, Single (107092)](http://www.amazon.com/gp/product/B005E2Y9WY).  This is J1 on the system diagram and Mini-Monitor picture above.
+
+There are two connections required from the EKM RS485 converter to the RJ45 jack:  the
+**+** connection on RS485 converter goes to **pin 8** of the RJ45, and **-** connection goes to **pin 7**. 
+
+Note the Snap-On Ferrite Core, F2, that should be placed on the CAT-5/6 cable to the boiler.
+
+### AERCO Boiler Manager BMS II Interface, Part CV2
+
+If you are collecting data from an [AERCO BMS II Boiler Management System](http://www.aerco.com/Products/Accessories/Controls/BMS-II-Model-5R5-384), you need to install CV2, a USB-to-RS232 converter.  The model we used is the [USBGear USB to Serial Adapter, 9-pin male available from Amazon](http://www.amazon.com/gp/product/B003RWWZAQ).  If you substitute a different converter, it must use an FTDI chip in order to work with the Mini-Monitor software.
+
+The RS232 converter has a male 9-pin D connector on the RS232 side.  Generally, the distance from the Mini-Monitor to the boiler controller is substantial, so we used a CAT-5/6 patch cord to make the connection.  To convert the RJ45 connector on the patch cord to the 9-pin connector on the RS232 converter, we used a [Cables To Go 02941 RJ45/DB9 Female Modular Adapter available from Amazon](http://www.amazon.com/Cables-02941-Female-Modular-Adapter/dp/B000067RSY/).  Only 3 pins on the RS232 9-pin connector are used, and the wiring connections are shown below, going from the DB-9 connector on the USB-to-RS232 converter, to the RJ45/DB9 Adapter, to the CAT-5/6 cable, and finally to the AERCO BMS II Boiler Manager screw terminals.  Note that the wire colors for the RJ45/DB9 Adapter are specific to this particular model of adapter (the Cables to Go model mentioned above).
+
+    DB-9 Pin 3, Transmit from Pi -- RJ45/DB9 Adapter Orange -- CAT-5/6 Orange -- AERCO RXD Terminal
+    DB-9 Pin 2, Receive to Pi -- RJ45/DB9 Adapter Yellow -- CAT-5/6 Green -- AERCO TXD Terminal
+    DB-9 Pin 5, Signal Ground -- RJ45/DB9 Adapter Blue wire -- Cat-5/6 White-Orange -- AERCO 232 ISO GND Terminal
+
+Here is a picture of the CAT-5/6 patch cable with the RJ45/DB9 Adapter at one end and bare wires at the other ready for attachment to the AERCO BMS II screw terminals.
+
+[[images/aerco_cable.jpg]]
+
+For more information of the RS232 interface of the AERCO BMS II Boiler manager, see the [BMS II Manual](../develop/manuals/aerco_bmsII_manual.pdf).  The default RS232 settings for the BMS II are appropriate for use with the Mini-Monitor.
+
