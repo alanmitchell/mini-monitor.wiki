@@ -1,4 +1,4 @@
-Here is the schematic of the circuit that interfaces the one-wire sensors with the USB port on the Raspberry Pi.
+Here is the schematic of the circuit that interfaces the one-wire sensors with the USB port on the Raspberry Pi.  Analysis North hopes to complete a small production run of these circuits by Fall 2015.
 
 [[images/onewire_schematic.jpg]]
 
