@@ -27,6 +27,8 @@ DS18B20 temperature sensors have three leads, and these must be soldered to the 
 
 In the prior picture showing the temperature sensor, you can see the soldered and heat-shrinked junction between the black sensor cable and the blue CAT-5 cable.  The CAT-5 cable terminates with an RJ45 plug for connection to the splitter.  We found it easiest to cut a CAT-5 patch cable in half to make two sensor cables having RJ45 connectors.
 
+Pre-made sensor probes with compatibly-wired RJ45 connectors are available from [iButtonLink](http://www.ibuttonlink.com/products/tprobe).
+
 Each DS18B20 temperature sensor chip has a unique ID.  The Mini-Monitor system uses this ID as the Sensor ID it posts to the BMON online sensor database.  Before installing a sensor, you should use a PC 1-wire software program such as [OneWireViewer](http://www.maximintegrated.com/en/products/ibutton/software/1wire/OneWireViewer.cfm) to read the ID from the sensor and then label the sensor with the ID.
 
 ### 1-Wire Analysis North Motor Sensors
