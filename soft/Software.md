@@ -54,6 +54,16 @@ REBOOT_DAYS = 2
 The Mini-Monitor can be configured to automatically reboot itself every so often, which can add to the stability of the system when unforeseen problems are occurring.  The value is expressed in days, and we have typically chosen to reboot every two days.
 
 ```python
+# URL to post readings to, and required storage key
+# An example BMON URL is "https://bms.ahfc.us"
+# The Store Key can be any string with no spaces
+POST_URL = '[BMON URL goes here]/readingdb/reading/store/'
+POST_STORE_KEY = 'Store Key Goes Here'
+```
+
+The `POST_URL` is the Internet URL where the Mini-Monitor will post its data.  For a BMON web-based sensor system, a sample URL is `https://bms.ahfc.us/readingdb/reading/store/`.  The particular BMON system you are posting to has a secret storage key, which should be entered as the `POST_STORE_KEY` setting.
+
+```python
 # A list of sensor reader classes goes here
 READERS = [
 'ha7s.HA7Sreader',             # 1-Wire Sensors
@@ -107,3 +117,4 @@ If you would like to change the log-in password, use the `passwd` command.  Rebo
 
     sudo reboot
 
+In the future if you need to update the Mini-Monitor software, this same process should be repeated.  Also, for a new update, you should inspect the `/home/pi/pi_logger/system_files/settings_template.py` sample Settings file to see if any new setting variables have been added, which could require an update of your actual Settings file, as discussed in the prior section.
