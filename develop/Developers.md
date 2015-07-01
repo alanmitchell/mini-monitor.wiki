@@ -14,6 +14,8 @@ The Mini-Monitor is designed so that is easy to mix different sensor types and d
 
 Each specific Reader class inherits from `readers/base_reader.Reader`.  The specific Reader class only needs to implement a `read()` method.  The requirements for that `read()` method are described in the `base_reader.Reader` base class.  Basically, the `read()` method returns a list of sensor readings.
 
+A number of equipment manuals are available that relate to the existing Reader classes.  These are listed and are accessible from the [[Relevant Manuals]] page.
+
 So, to add a new type of data source to the Mini-Monitor software, you only need to write a new Reader class and put that class in the `readers` directory.  Then, add the class to the `READERS` variable found in the Settings file, described in the next section.
 
 ### Settings File
