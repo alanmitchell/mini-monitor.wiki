@@ -4,6 +4,6 @@
 
 ##[[Hardware|Hardware]]
 
-##[[Developers|Developer-Introduction]]
+##[[Developers|Developer]]
 
 ##[[Contact Info]]

@@ -27,9 +27,9 @@ This section contains documentation for users who wish to install, configure and
 
 This section gives details about the hardware components and assembly required to create a Mini-Monitor system.
 
-## [[Developers|Developer-Introduction]]
+## [[Developers|Developer]]
 
-This section provides documentation for developers who want to modify the code of the Mini-Monitor system.  The source code of the project is internally documented with comments, but the documentation in this Wiki explains the overall structure of the application.  The GitHub repository holding the source code is [located here](../).
+This section provides documentation for developers who want to modify the code of the Mini-Monitor system.  The source code of the project is internally documented with comments, but the documentation in this Wiki explains the overall structure of the application.  The repository holding the source code is [located here](../).
 
 ## [[Contact Info]]
 
