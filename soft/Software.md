@@ -26,7 +26,7 @@ Open this file in a text editor; Windows Notepad will work.  This file is essent
 LOGGER_ID = 'test'
 ```
 
-The rest of this section will explain they key variables that can be altered in this file.  Excerpts from the file will be shown followed by an explanation of setting.
+The rest of this section will explain they key variables that can be altered in this file.  Excerpts from the file will be shown followed by an explanation of setting.  After modifying values in the file, simply save it back to the SD card.
 
 ```python
 # The unique ID of this particular logger, which will be prepended to
@@ -46,4 +46,64 @@ The `READ_INTERVAL` setting controls how often the Mini-Monitor reads the sensor
 
 For sensor or readings that are state values, such as On/Off or perhaps a Fault Code, every change of state that occurs in the 10 minute interval is posted as a separate reading value.  The last state recorded in the interval is also posted, even if no change occurred in the interval.
 
+```python
+# Number of days of uptime between forced reboots.  Set to 0 to never reboot.
+REBOOT_DAYS = 2
+```
+
+The Mini-Monitor can be configured to automatically reboot itself every so often, which can add to the stability of the system when unforeseen problems are occurring.  The value is expressed in days, and we have typically chosen to reboot every two days.
+
+```python
+# A list of sensor reader classes goes here
+READERS = [
+'ha7s.HA7Sreader',             # 1-Wire Sensors
+'sage_boiler.Sage21Reader',    # Burnham Alpine Boilers w/ Sage 2.1 controller
+#'aerco_boiler.BMS2reader',    # AERCO BMS II Boiler Mangager
+#'dg700.DG700reader',          # Energy Conservatory DG-700 Pressure Gauge
+#'labjack.LabjackTempReader',  # Thermistors connected to Labjack U3
+'sys_info.SysInfo',            # System uptime, CPU temperature, software version
+]
+```
+
+The `READERS` setting holds a list of sensor reading code segments that are needed for your application.  If you want to use a particular sensor reader, remove the '#' symbol from the beginning of the line.  To disable a particular sensor reader type, enter a '#' at the beginning of the line.  In the example above, three sensor readers are enabled:
+
+- The reader for 1-Wire sensors connected to the Mini-Monitor.
+- The reader that will collect data from a Burnham Alpine Boiler using the Sage 2.1 controller.
+- A reader that will report general system information including the amount of time the system has operated since the last reboot, the temperature of the CPU, and the Mini-Monitor software version.
+
+Do not change anything else in this section other than adding or removing '#' symbols from the beginning of reader lines.
+
+More detail is provided on each reader type in the [[Available Sensor Readers]] document.  This document explains what values are read and reported by the various readers.
+
+```python
+# This controls what messages will actually get logged in the system log
+# 'Logging' here does *not* refer to sensor logging; this is error and debug
+# logging.
+# Levels in order from least to greatest severity are:  DEBUG, INFO, WARNING, 
+# ERROR, CRITICAL
+LOG_LEVEL = logging.INFO
+
+# If True, log files will be uploaded to analysisnorth.com at boot up.
+# Set to False otherwise.
+# See /pi_logger/scripts/upload_logs.py for details.
+UPLOAD_LOGS = True
+```
+
+These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, just logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this as the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The `UPLOAD_LOGS` setting can either be `True` or `False`.  If `True` the system log files will be uploaded to an Analysis North, the Mini-Monitor software developer, every time the system reboots.  This will facilitate debugging if problems are occurring.  However, Analysis North, but not other Internet users, will see the secret storage key associated with your BMON system, if that is of concern.
+
 ### Upgrade Mini-Monitor Software to Newest Release
+
+Once you have updated the Settings file on the SD card, the next step is to start the Raspberry Pi and upgrade the Mini-Monitor software to the newest version.  Insert the SD card into the Raspberry Pi, connect an Ethernet cable with Internet access, and apply power.  Then, log onto the Pi either through use of a console cable or an SSH connection (see Raspberry Pi documentation for details on these methods).  The log on credentials are:
+
+    mini-monitor login:  pi
+    Password:  minimonitor
+
+Change into the main software directory and update the software using a Git source control pull command:
+
+    cd pi_logger
+    git pull
+
+Change the log in password, if desired, with the `passwd` command.  Reboot the logger to utilize the new software:
+
+    sudo reboot
+
