@@ -10,5 +10,5 @@ This reader reads the temperature (1-Wire family code 28) and switch sensors (1-
 
 | Sensor ID | Value |
 |-----------|-------|
-| <Unique 1-Wire ID of the Sensor> | For Family 28 devices, the temperature is degrees F, and for Family 12 devices, the state of Port A--either 1 for High voltage or 0 for Low voltage |
+| \<Unique 1-Wire ID of the Sensor\> | For Family 28 devices, the temperature in degrees F. For Family 12 devices, the state of Port A--either 1 for High voltage or 0 for Low voltage |
 
