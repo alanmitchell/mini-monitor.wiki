@@ -8,7 +8,8 @@ Each section below describes a Reader and lists the values that are read by the 
 
 This reader reads the temperature (1-Wire family code 28) and switch sensors (1-Wire family code 12) present on a 1-Wire sensor network.  The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 components described on the [[Hardware]] page.  The Sensor ID and Values returned by this reader are simply:
 
-| Sensor ID | Value |
-|-----------|-------|
-| \<Unique 1-Wire ID of the Sensor\> | For Family 28 devices, the temperature in degrees F. For Family 12 devices, the state of Port A--either 1 for High voltage or 0 for Low voltage |
+| Sensor Type | Sensor ID | Value |
+|-------------|-----------|-------|
+| Family 28 Temperature Sensors | Unique 1-Wire ID of the Sensor, e.g. `28.EFED4C050000` | The average temperature in degrees F over the logging period. |
+| Family 12 Switch/State Sensors | Unique 1-Wire ID of the Sensor, e.g. `12.FDF4A0000000` | The state of Channel A of the Sensor: 1 for High Voltage, 0 for Low Voltage.  Every change of state of the sensor during the logging interval is reported. |
 
