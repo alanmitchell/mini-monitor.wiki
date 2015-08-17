@@ -80,4 +80,4 @@ The table below shows the values that are read from the controller. Refer to the
 
 ### Other Sensor Readers
 
-There are a number of other sensor readers that have been created for specific projects and not documented here in detail.  Those Readers include ones for reading thermistors connected to a [Labjack U3 data acquisition board](http://labjack.com/u3) and reading gauge air pressure measured by an [Energy Conservatory DG-700 Pressure Gauge](http://products.energyconservatory.com/dg-700-pressure-and-flow-gauge/).  You can find these in the [`readers` directory of the project code](../readers).
+There are a number of other sensor readers that have been created for specific projects and not documented here in detail.  Those Readers include ones for reading thermistors connected to a [Labjack U3 data acquisition board](http://labjack.com/u3) and reading gauge air pressure measured by an [Energy Conservatory DG-700 Pressure Gauge](http://products.energyconservatory.com/dg-700-pressure-and-flow-gauge/).  You can find these in the [`readers` directory of the project code](../tree/master/readers).
