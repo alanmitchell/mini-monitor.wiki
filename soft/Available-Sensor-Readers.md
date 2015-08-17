@@ -18,10 +18,19 @@ Here are the currently available Sensor Readers:
 
 **Class Name:** `ha7s.HA7Sreader` (named after the Embedded Data Systems HA7S hardware module used to read the 1-Wire sensors).
 
-This reader reads the temperature (1-Wire family code 28, e.g. DS18B20 sensors) and switch sensors (1-Wire family code 12, e.g. DS2406+ sensors) present on a 1-Wire sensor network.  The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 components described on the [[Hardware]] page.  The Reader returns the current sensor readings for all of the compatible 1-Wire sensors on the network.  The table below shows the information returned for each compatible type of 1-Wire sensor: 
+This Reader reads [Maxim DS18B20 1-Wire Temperature Sensors (Family Code 28)](http://www.maximintegrated.com/en/products/analog/sensors-and-sensor-interface/DS18B20.html) and sensors utilizing the [Maxim DS2406 1-Wire chip (Family Code 12)](http://www.maximintegrated.com/en/products/digital/memory-products/DS2406.html) to sense the On/Off state of a device.  [Analysis North](http://analysisnorth.com) sells an easily-installed motor/pump/zone valve/gas valve sensor utilizing this chip that can interface to the Mini-Monitor through the 1-Wire network.
+
+The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 components described on the [[Hardware]] page.  The Reader returns the current sensor readings for all of the compatible 1-Wire sensors on the network.  The table below shows the information returned for each compatible type of 1-Wire sensor: 
 
 | Sensor Type | Sensor ID | Value | Reading Type |
 |-------------|-----------|-------|------------|
 | Family 28 Temperature Sensors | Unique 1-Wire ID of the Sensor, e.g. `28.EFED4C050000` | Temperature in degrees F | VALUE |
 | Family 12 Switch/State Sensors | Unique 1-Wire ID of the Sensor, e.g. `12.FDF4A0000000` | The state of Channel A of the Sensor: 1 for High Voltage, 0 for Low Voltage. | STATE |
 
+### Sage 2.1 Boiler Control (used in Burnham Alpine Boilers)
+
+**Class Name:** `sage_boiler.Sage21Reader`
+
+This reader reads numerous values present in a Sage 2.1 Boiler Control, which is the boiler control used by the Burnham Alpine condensing boilers.  The values are read through an RS485 connection to the boiler, using the MODBUS protocol.  The Sage 2.1 control is manufactured by Honeywell and is known as the SOLA control when sold directly by Honeywell.  [Here is the MODBUS manual](https://customer.honeywell.com/resources/Techlit/TechLitDocuments/65-0000s/65-0310.pdf) for the Honeywell SOLA boiler controller.
+
+The table below shows the values that are read from the controller. Refer to MODBUS manual for more detail on the values.  The `Sensor ID` values all start with the `<LOGGER_ID>`, which is the unique ID value that is entered into the Mini-Monitor settings file, as described on the [[Software]] page.  For example, if the `LOGGER_ID` for a paricular Mini-Monitor is `Burton152`, the first sensor value in the table below will have the Sensor ID of `Burton152_limits`.
