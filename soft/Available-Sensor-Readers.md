@@ -54,3 +54,26 @@ The table below shows the values that are read from the controller. Refer to MOD
 \<LOGGER_ID\>_dhw_demand | Indicates if there is a call for DHW heat. | STATE 
 \<LOGGER_ID\>_outdoor_temp | Outdoor temperature, as read by boiler outdoor temperature sensor, degrees F. | VALUE
 \<LOGGER_ID\>_alarm_code | Boiler alarm code, if any. | STATE
+
+### AERCO BMS II Boiler Manager
+
+**Class Name:** `aerco_boiler.BMS2reader`
+
+This reader reads values present in an AERCO BMS II Boiler Manager, which controls a bank of AERCO boilers.  The [AERCO BMS II manual is here](http://www.aerco.com/DocumentRepository/Download.aspx?file=1809), and Appendix H contains documentation of the MODBUS registers.  The Reader obtains values from the controller using the MODBUS protocol across an RS232 connection to the boiler.
+
+The table below shows the values that are read from the controller. Refer to the BMS II manual for more detail on the values.  The `Sensor ID` values all start with the `<LOGGER_ID>`, which is the unique ID value that is entered into the Mini-Monitor settings file, as described on the [[Software]] page.
+
+| Sensor ID | Value | Reading Type |
+|-----------|-------|--------------|
+\<LOGGER_ID\>_firing_rate | Firing rate as a % of maximum.  All boilers fired have this same firing rate, as the load is spread evenly across fired boilers. | VALUE
+\<LOGGER_ID\>_boilers_fired | The number of boilers currently fired. | STATE
+\<LOGGER_ID\>_firing_rate_tot | The firing rate times the number of boilers fired, %. | VALUE
+\<LOGGER_ID\>_header_temp | Temperature of the boiler outlet header, degrees F. | VALUE
+\<LOGGER_ID\>_outdoor_temp | Outdoor temperature as read by the controller outdoor temperature sensor, degrees F. | VALUE
+\<LOGGER_ID\>_header_setpoint | Target setpoint temperature for the boiler outlet header, degrees F. | VALUE
+\<LOGGER_ID\>_boilers_online | Number of boilers online and able to be fired. | STATE
+\<LOGGER_ID\>_fault_code | Indicates type of fault that has occurred. | STATE
+\<LOGGER_ID\>_lead_boiler | Number of the Lead boiler, 1 - 32. | STATE
+\<LOGGER_ID\>_boiler1_status | Gives online and firing status of Boiler #1. | STATE
+\<LOGGER_ID\>_boiler2_status | Gives online and firing status of Boiler #2. | STATE
+\<LOGGER_ID\>_io_status | Gives status of the boiler relays. | STATE
