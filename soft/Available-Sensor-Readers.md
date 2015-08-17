@@ -1,1 +1,14 @@
-Available Sensor Readers
+This document summarizes the Sensor Reader classes that are currently available for the Mini-Monitor.  Each of these classes knows how to read data from a particular type of device.  As described on the main [[Software]] page, a Reader is enabled in the `READERS` variable found in the Mini-Monitor settings file.
+
+Each section below describes a Reader and lists the values that are read by the Reader.
+
+### 1-Wire Sensor Reader
+
+**Class Name:** `ha7s.HA7Sreader` (named after the hardware module used to read the 1-Wire sensors).
+
+This reader reads the temperature (1-Wire family code 28) and switch sensors (1-Wire family code 12) present on a 1-Wire sensor network.  The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 components described on the [[Hardware]] page.  The Sensor ID and Values returned by this reader are simply:
+
+| Sensor ID | Value |
+|-----------|-------|
+| <Unique 1-Wire ID of the Sensor> | For Family 28 devices, the temperature is degrees F, and for Family 12 devices, the state of Port A--either 1 for High voltage or 0 for Low voltage |
+
