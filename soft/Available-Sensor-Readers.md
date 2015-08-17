@@ -37,20 +37,20 @@ The table below shows the values that are read from the controller. Refer to MOD
 
 | Sensor ID | Value | Reading Type |
 |-----------|-------|--------------|
-<LOGGER_ID>_alert_code | Boiler alert code, if any; see Table 11 in MODBUS manual. | STATE
-<LOGGER_ID>_firing_rate | Boiler firing rate in % of maximum. | VALUE
-<LOGGER_ID>_limits | Indicates when a Boiler Limit, such as Outlet High Temperature Limit, is reached. | STATE
-<LOGGER_ID>_demand_source | Source of demand that caused the boiler to fire, either Space Heat or Domestic Hot Water | STATE
-<LOGGER_ID>_outlet_temp | Boiler outlet temperature, degrees F. | VALUE
-<LOGGER_ID>_flame_signal | Flame signal, Volts. | VALUE
-<LOGGER_ID>_inlet_temp | Boiler return water temperature, degrees F. | VALUE
-<LOGGER_ID>_stack_temp | Boiler stack temperature, degrees F. | VALUE
-<LOGGER_ID>_ch_setpoint | Space Heating boiler temperature setpoint, degrees F. | VALUE
-<LOGGER_ID>_dhw_setpoint | DHW boiler temperature setpoint, degrees F. | VALUE
-<LOGGER_ID>_active_setpoint | Currently active boiler setpoint, degrees F. | VALUE
-<LOGGER_ID>_lockout_code | Boiler Lockout code, if any; see Table 9 in MODBUS manual. | STATE
-<LOGGER_ID>_alarm_reason | Indicates whether the Alarm is a Lockout or an Alert. | STATE
-<LOGGER_ID>_ch_demand | Indicates if there is a call for Space Heat. | STATE
-<LOGGER_ID>_dhw_demand | Indicates if there is a call for DHW heat. | STATE 
-<LOGGER_ID>_outdoor_temp | Outdoor temperature, as read by boiler outdoor temperature sensor, degrees F. | VALUE
-<LOGGER_ID>_alarm_code | Boiler alarm code, if any. | STATE
+\<LOGGER_ID\>_alert_code | Boiler alert code, if any; see Table 11 in MODBUS manual. | STATE
+\<LOGGER_ID\>_firing_rate | Boiler firing rate in % of maximum. | VALUE
+\<LOGGER_ID\>_limits | Indicates when a Boiler Limit, such as Outlet High Temperature Limit, is reached. | STATE
+\<LOGGER_ID\>_demand_source | Source of demand that caused the boiler to fire, either Space Heat or Domestic Hot Water | STATE
+\<LOGGER_ID\>_outlet_temp | Boiler outlet temperature, degrees F. | VALUE
+\<LOGGER_ID\>_flame_signal | Flame signal, Volts. | VALUE
+\<LOGGER_ID\>_inlet_temp | Boiler return water temperature, degrees F. | VALUE
+\<LOGGER_ID\>_stack_temp | Boiler stack temperature, degrees F. | VALUE
+\<LOGGER_ID\>_ch_setpoint | Space Heating boiler temperature setpoint, degrees F. | VALUE
+\<LOGGER_ID\>_dhw_setpoint | DHW boiler temperature setpoint, degrees F. | VALUE
+\<LOGGER_ID\>_active_setpoint | Currently active boiler setpoint, degrees F. | VALUE
+\<LOGGER_ID\>_lockout_code | Boiler Lockout code, if any; see Table 9 in MODBUS manual. | STATE
+\<LOGGER_ID\>_alarm_reason | Indicates whether the Alarm is a Lockout or an Alert. | STATE
+\<LOGGER_ID\>_ch_demand | Indicates if there is a call for Space Heat. | STATE
+\<LOGGER_ID\>_dhw_demand | Indicates if there is a call for DHW heat. | STATE 
+\<LOGGER_ID\>_outdoor_temp | Outdoor temperature, as read by boiler outdoor temperature sensor, degrees F. | VALUE
+\<LOGGER_ID\>_alarm_code | Boiler alarm code, if any. | STATE
