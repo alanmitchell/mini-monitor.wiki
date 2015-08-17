@@ -19,7 +19,7 @@ The software design is flexible and allows for the easy addition of other data s
 
 Here is a picture of a Mini-Monitor installed in a boiler room connecting to Burnham Alpine Boiler and a string of 1-Wire temperature and motor sensors:
 
-![Mini-Monitor](images/mini-monitor-installed.jpg)
+[[images/mini-monitor-installed.jpg]]
 
 This Wiki holds the documentation for the software.  The documentation is divided into three main sections, described below and available on the sidebar menu on the righthand side of this screen.
 
