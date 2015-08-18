@@ -30,10 +30,10 @@ For details on configuring the Dovado Tiny router, please see this article: [[Co
 
 ### Part CM1, USB Cell Modem
 
-Cellular routers like the Dovado Tiny described above require a separate USB cellular modem in order to operate.  Part CM1 in the above diagram and picture show one such model.  The cellular modem is the radio device that actually communicates with the mobile wireless network and provides a digital interface for that communication.  We have found the following combinations of USB cellular modems and Dovado Tiny firmwares to be reliable:
+Cellular routers like the Dovado Tiny described above require a separate USB cellular modem in order to operate.  Part CM1 in the above diagram and picture show one such model.  The cellular modem is the radio device that actually communicates with the mobile wireless network and provides a digital interface for that communication.  We have found the following combinations of USB cellular modems and Dovado Tiny firmwares to be effective:
 
 - Huawei E173u-6 3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.
-- Sierra Wireless 313U 4G LTE/3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.  Although, our operating time with this combination is relatively limited.  We sometimes found that 2G/3G signal strength was insufficient, and a 4G LTE modem was required.
+- Sierra Wireless 313U 4G LTE/3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.  We have used this modem because we have sometimes found that 2G/3G signal strength was insufficient, and a 4G LTE modem was required.  However, under low signal strength conditions, we have experienced lock ups when using this modem with the Dovado Tiny router, despite enabling the Dovado Connection Tracker.  To remedy this, we have used a [clock timer](http://www.amazon.com/Woods-50007-Indoor-Digital-Settings/dp/B005WQIDHY/ref=pd_bxgy_60_img_y) to reboot the Dovado Tiny on a daily basis.
 
 For the GCI mobile wireless network, which serves many rural Alaskan sites, the cellular modem needs to support the 850 MHz and 1900 MHz frequency bands for 2G (EDGE, GPRS) and 3G (UMTS, HSPA) service.  If the cellular modem supports 4G LTE, it needs to support the LTE AWS Band 4 frequencies, as this is where GCI operates.
 
