@@ -24,8 +24,8 @@ The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 
 
 | Sensor Type | Sensor ID | Value | Reading Type |
 |-------------|-----------|-------|------------|
-| Family 28 Temperature Sensors | Unique 1-Wire ID of the Sensor, e.g. `28.EFED4C050000` | Temperature in degrees F | VALUE |
-| Family 12 Switch/State Sensors | Unique 1-Wire ID of the Sensor, e.g. `12.FDF4A0000000` | The state of Channel A of the Sensor: 1 for High Voltage, 0 for Low Voltage. | STATE |
+| Family Code 28 Temperature Sensors | Unique 1-Wire ID of the Sensor, e.g. `28.EFED4C050000` | Temperature in degrees F | VALUE |
+| Family Code 12 Switch/State Sensors | Unique 1-Wire ID of the Sensor, e.g. `12.FDF4A0000000` | The state of Channel A of the Sensor: 1 for High Voltage, 0 for Low Voltage. | STATE |
 
 ### Sage 2.1 Boiler Control (used in Burnham Alpine Boilers)
 
