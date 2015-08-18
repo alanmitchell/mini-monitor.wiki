@@ -78,6 +78,18 @@ The table below shows the values that are read from the controller. Refer to the
 \<LOGGER_ID\>_boiler2_status | Gives online and firing status of Boiler #2. | STATE
 \<LOGGER_ID\>_io_status | Gives status of the boiler relays. | STATE
 
+### System Information Reader
+
+**Class Name:** `sys_info.SysInfo`
+
+This Reader reports some basic information about the Mini-Monitor hardware and software.  It reads the values directly from the Raspberry Pi without the need for any additional attached hardware.  Here are the values reported:
+
+| Sensor ID | Value | Reading Type |
+|-----------|-------|--------------|
+\<LOGGER_ID\>_uptime | Number of seconds that the Pi has been operating since the last reboot. | COUNTER
+ \<LOGGER_ID\>_cpu_temp | CPU temperature of the Pi, degrees C. | VALUE
+ \<LOGGER_ID\>_version | Mini-Monitor software version number. | STATE
+
 ### Other Sensor Readers
 
 There are a number of other sensor readers that have been created for specific projects and not documented here in detail.  Those Readers include ones for reading thermistors connected to a [Labjack U3 data acquisition board](http://labjack.com/u3) and reading gauge air pressure measured by an [Energy Conservatory DG-700 Pressure Gauge](http://products.energyconservatory.com/dg-700-pressure-and-flow-gauge/).  You can find these in the [`readers` directory of the project code](../tree/master/readers).
