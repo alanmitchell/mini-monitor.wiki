@@ -27,3 +27,31 @@ If you add a new Reader class to the Mini-Monitor software, you should add the `
 ### Cron Tasks
 
 The Mini-Monitor system has a Cron job that runs every 15 minutes and executes the `scripts/cron_15m.py` script.  This script performs a number of health checks on the Mini-Monitor, records some some summary information in the application log file, and performs a few other tasks that should run in a process independent of the main Mini-Monitor software.
+
+### Raspbian OS Configuration
+
+Some configuration was done to the Raspbian operating system for use in the Mini-Monitor.  As a user of the Mini-Monitor, if you download the SD card image according to instructions on the [[Software]] page, you **do not** need to perform any of the following configuration changes.  The SD card image already includes all of these configuration changes.  The information in this section is meant for developers attempting to understand or modify the Mini-Monitor system.
+
+A number of Mini-Monitor start up tasks are performed in the standard `/etc/rc.local` file.  In order to keep this file under source control so that it can be updated with Mini-Monitor software updates, the `/etc/rc.local` file was symlinked to `/home/pi/pi_logger/system_files/rc.local`.  `git pull` updates to the source code can also update that start up file.
+
+A couple modifications were made to reduce the number write operations to the SD card.  This improves the life of the card and also reduces the chance of file corruption, which can occur if power is removed from the Mini-Monitor during a SD card write operation.  Actual occurrences of file corruption were experienced, motivating the following changes.
+
+The Swap file was permanently removed using the following commands:
+
+```
+sudo apt-get remove dphys-swapfile
+sudo rm /var/swap
+```
+
+This reduces writes to the SD Card (although it rarely if ever was used) and it also frees up space on the SD card.  More free space improves the life of the card because the write-leveling that occurs with the SD card has more storage to work with.
+
+A number of directories on the Pi file system were mounted on a RAM disk via the following lines in the `/etc/fstab` file.
+
+```
+tmpfs  /tmp      tmpfs  defaults,noatime,nosuid,size=100m            0 0
+tmpfs  /var/tmp  tmpfs  defaults,noatime,nosuid,size=30m             0 0
+tmpfs  /var/log  tmpfs  defaults,noatime,nosuid,mode=0755,size=100m  0 0
+tmpfs  /var/run  tmpfs  defaults,noatime,nosuid,mode=0755,size=2m    0 0
+```
+
+These directories, particularly the `/var/log` directory experience numerous write operations, and mounting these on a RAM disk eliminates the SD wear and file corruption chance from those writes.
