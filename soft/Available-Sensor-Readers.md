@@ -33,6 +33,8 @@ The Mini-Monitor hardware components associated with Reader are the CV3 and PS2 
 
 This reader reads numerous values present in a Sage 2.1 Boiler Control, which is the boiler control used by the Burnham Alpine condensing boilers.  The values are read through an RS485 connection to the boiler, using the MODBUS protocol.  The Sage 2.1 control is manufactured by Honeywell and is known as the SOLA control when sold directly by Honeywell.  [Here is the MODBUS manual](https://customer.honeywell.com/resources/Techlit/TechLitDocuments/65-0000s/65-0310.pdf) for the Honeywell SOLA boiler controller.
 
+The RS485 connection to the boiler is on the left side of the boiler.  There are two RJ45 jacks (8-pin network-type jacks).  Standard CAT-5/6 network cable can be used to connect to the boiler, and the **top** jack, labeled "BOILER TO BOILER" must be used.  Also, you must set the "Boiler Address" to 1 in order to read data from the boiler.  This is done on the "Adjust", "Sequence Slave", "Boiler Address" menu item available through the touch screen control on the boiler.  The Factory default for this setting is "None", so it must be changed in order for the monitoring system to work.
+
 The table below shows the values that are read from the controller. Refer to MODBUS manual for more detail on the values.  The `Sensor ID` values all start with the `<LOGGER_ID>`, which is the unique ID value that is entered into the Mini-Monitor settings file, as described on the [[Software]] page.  For example, if the `LOGGER_ID` for a paricular Mini-Monitor is `Burton152`, the first sensor value in the table below will have the Sensor ID of `Burton152_firing_rate`.
 
 | Sensor ID | Value | Reading Type |
