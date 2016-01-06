@@ -80,6 +80,18 @@ The table below shows the values that are read from the controller. Refer to the
 \<LOGGER_ID\>_boiler2_status | Gives online and firing status of Boiler #2. | STATE
 \<LOGGER_ID\>_io_status | Gives status of the boiler relays. | STATE
 
+### Sensaphone Reader
+
+**Class Name:** `SensaphoneReader`
+
+This reader reads values from the Sensaphone Infrastructure Management System host unit (IMS-4000).  The reader uses the [Simple Network Managmenet Protocol](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol) (SNMP) to access the IMS-4000 host, which in turn is connected to up to 32 different remote sites.  Each remote site can have up to 8 environmental sensors.  The manual for the IMS-4000 can be found [here](http://www.sensaphone.com/pdf/LIT-0064_IMS-4000_Manualv3.0_WEB.pdf).  
+
+The reader will access and return data for each of the sensors attached to each remote site connected to the IMS-4000.  There are a variety of sensors that can be connected at each site, including sensors that monitor temperature, relative humidity, flow, presence of water, and more.  For details on the values reported by individual sensors, see the [IMS-4000 manual](http://www.sensaphone.com/pdf/LIT-0064_IMS-4000_Manualv3.0_WEB.pdf). Each of these sensors is named by the user; the sensor IDs reported in the mini-monitor program are named using the following pattern:
+
+<LOGGER_ID>_<Site_Name>_<Sensor_Name>
+
+Note that underscores are used in place of spaces in this naming pattern.  Currently, due to the limitations of the SNMP interface, all recorded data is reported as integers of the "VALUES" reading type.  
+
 ### System Information Reader
 
 **Class Name:** `sys_info.SysInfo`

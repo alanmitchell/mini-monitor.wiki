@@ -71,6 +71,7 @@ READERS = [
 #'aerco_boiler.BMS2reader',    # AERCO BMS II Boiler Mangager
 #'dg700.DG700reader',          # Energy Conservatory DG-700 Pressure Gauge
 #'labjack.LabjackTempReader',  # Thermistors connected to Labjack U3
+#'sensaphone.SensaphoneReader',   # Reads Node sensors from Sensaphone IMS 4000
 'sys_info.SysInfo',            # System uptime, CPU temperature, software version
 ]
 ```
@@ -100,6 +101,15 @@ UPLOAD_LOGS = True
 ```
 
 These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, instead, logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The `UPLOAD_LOGS` setting can either be `True` or `False`.  If `True` the system log files will be uploaded to an Analysis North server (the Mini-Monitor software developer), every time the system reboots.  This will facilitate debugging if problems are occurring.  However, Analysis North, but not other Internet users, will see the secret storage key associated with your BMON system, if that is of concern.
+
+```python
+# If you are using the sensaphone.SensaphoneReader reader, then you need
+# to set the IP address of the Host Sensaphone unit below
+SENSAPHONE_HOST_IP = '10.30.5.77'
+```
+
+This final setting is only necessary if you are using the SensaphoneReader class.  The IMS-4000 host IP address should be entered in this section, using single quotes.  Ensure that the device has access to the network where the IP address is located.
+
 
 ### Upgrade Mini-Monitor Software to Newest Release
 
