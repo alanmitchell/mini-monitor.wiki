@@ -88,7 +88,7 @@ This reader reads values from the Sensaphone Infrastructure Management System ho
 
 The reader will access and return data for each of the sensors attached to each remote site connected to the IMS-4000.  There are a variety of sensors that can be connected at each site, including sensors that monitor temperature, relative humidity, flow, presence of water, and more.  For details on the values reported by individual sensors, see the [IMS-4000 manual](http://www.sensaphone.com/pdf/LIT-0064_IMS-4000_Manualv3.0_WEB.pdf). Each of these sensors is named by the user; the sensor IDs reported in the mini-monitor program are named using the following pattern:
 
-<LOGGER_ID>_<Site_Name>_<Sensor_Name>
+`<LOGGER_ID>_<Site_Name>_<Sensor_Name>`
 
 Note that underscores are used in place of spaces in this naming pattern.  Currently, due to the limitations of the SNMP interface, all recorded data is reported as integers of the "VALUES" reading type.  
 
