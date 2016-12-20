@@ -1,19 +1,17 @@
-Here is the schematic of the circuit that interfaces the one-wire sensors with the USB port on the Raspberry Pi.  Analysis North hopes to complete a small production run of these circuits by Fall 2015.
+Here is the schematic of the circuit that interfaces the one-wire sensors with the USB port on the Raspberry Pi.
 
-[[images/onewire_schematic.jpg]]
+[[images/1wire_schematic.jpg]]
 
-And the Parts list is:
+The circuit can be built in two different ways.  *Option 1* is the circuit currently being used in Mini-Monitor installations.  It utilizes the [[HA7S 1-wire Module|http://www.embeddeddatasystems.com/HA7S--ASCII-TTL-1-Wire-Host-Adapter-SIP_p_23.html]], which is on its last production run.  The correct Reader file for this `ha7s.HA7Sreader`.  When this module becomes unavailable, *Option 2* of the circuit can be utilized, although a new Reader file will need to be utilized; the `onewire.OneWireReader` using the OWFS one-wire library will be the starting point for the new Reader.
 
-* **FTDI Cable**: FTDI USB to TTL 5V Cable, [Sparkfun DEV-09718](https://www.sparkfun.com/products/9718)
+And the Parts list for this circuit is available in this [[Excel Workbook|files/1wire_bom.xlsx]].  A 5 VDC power supply plugs into the circuit to power the one-wire sensors that require power (DS18B20 temperature sensors do not require power; Analysis North Motor Sensors do require power).  Current demands are generally less than 100 mA.  A power supply separate from the Raspberry Pi supply was necessary in many situations due to transients and noise collected on the sensor power line that interfered with the operation of USB peripherals and the Pi.
 
-* **U1**:  [Embedded Data Systems HA7S Module](http://www.embeddeddatasystems.com/HA7S--ASCII-TTL-1-Wire-Host-Adapter-SIP_p_23.html), ASCII TTL to 1-Wire Host Adapter SIP
+Bare circuit boards can be ordered from OSH Park at a very affordable price (three boards for $18.20).  Here is a link to the order page:
 
-* **J1**: 2.1mm x 5.5mm Barrel Jack, [Sparkfun PRT-10811](https://www.sparkfun.com/products/10811).  A 5 VDC power supply plugs into this jack to power the one-wire sensors that require power (DS18B20 temperature sensors do not require power; Analysis North Motor Sensors do require power).  Current demands are less than 100 mA.  A power supply separate from the Raspberry Pi supply was necessary in many situations due to transients and noise collected on the sensor power line that interfered with the operation of USB peripherals and the Pi.
+<p>  <a href="https://oshpark.com/shared_projects/cqbJmohq"><img src="https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png" alt="Order from OSH Park"></img></a></p>
 
-* **J2**: RJ45 jack mounted on a breakout board for easier incorporation into the stripboard.  The Sparkfun [RJ45 Jack PRT-00643 and RJ45 Breakout Board BOB-00716](https://www.sparkfun.com/products/716) are used here.
+Here is a picture of the assembled circuit board:
+[[images/1wire-pcb.jpg]]
 
-* **D1**: TVS Diode, 5VM, 7.5VC, 1.5KE, Vishay ICTE5-E3/54GICT, from [Digi-Key](http://www.digikey.com/product-detail/en/ICTE5-E3%2F54/ICTE5-E3%2F54GICT-ND/2880325).  This component absorbs transients on the line powering the 1-wire sensors.
-
-Here is a picture of the stripboard version of this circuit:
-[[images/onewire_stripboard.jpg]]
-
+Here is a picture of the circuit assembled in the case:
+[[images/1wire-assembled.jpg]]
