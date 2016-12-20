@@ -1,6 +1,6 @@
 Here is the schematic of the circuit that interfaces the one-wire sensors with the USB port on the Raspberry Pi.
 
-[[images/1wire_schematic.jpg]]
+[[images/1wire_schematic.png]]
 
 The circuit can be built in two different ways.  *Option 1* is the circuit currently being used in Mini-Monitor installations.  It utilizes the [[HA7S 1-wire Module|http://www.embeddeddatasystems.com/HA7S--ASCII-TTL-1-Wire-Host-Adapter-SIP_p_23.html]], which is on its last production run.  The correct Reader file for this `ha7s.HA7Sreader`.  When this module becomes unavailable, *Option 2* of the circuit can be utilized, although a new Reader file will need to be utilized; the `onewire.OneWireReader` using the OWFS one-wire library will be the starting point for the new Reader.
 
@@ -10,7 +10,7 @@ Bare circuit boards can be ordered from OSH Park at a very affordable price (thr
 
 <p>  <a href="https://oshpark.com/shared_projects/cqbJmohq"><img src="https://oshpark.com/assets/badge-5b7ec47045b78aef6eb9d83b3bac6b1920de805e9a0c227658eac6e19a045b9c.png" alt="Order from OSH Park"></img></a></p>
 
-Here is a picture of the assembled circuit board:
+Here is a picture of the assembled circuit board (Option 1):
 [[images/1wire-pcb.jpg]]
 
 Here is a picture of the circuit assembled in the case:
