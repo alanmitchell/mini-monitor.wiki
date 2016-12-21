@@ -4,7 +4,7 @@ This section of the Wiki gives details on the hardware components and interconne
 
 There are multiple ways that Internet can be provided to the Raspberry Pi computer. The diagrams shown here utilize a cellular data connection to provide Internet.  However, if an Ethernet or a WiFi Internet connection is possible, these are less expensive and typically more reliable than a cellular data connection.
 
-The components within the dashed box and labeled *Option 1* show the preferred method of providing a cellular data connection to the Raspberry Pi.
+The components within the dashed box and labeled *Option 1* show the preferred method of providing a cellular data connection to the Raspberry Pi.  A USB Cellular Modem is connected directly to a USB port on the Raspberry Pi.  Configuration of the Modem on the Raspberry Pi is described on the [[Software Install/Configuration Page|Software]].  Connection tracking software on the Pi combined with a reliable Cellular Modem make for a relatively robust Internet connection.  For added reliability, the power to the Pi can be periodically cycled using the Timer Switch (SW1), which is described later.
 
 [[images/system_option2.png]]
 
