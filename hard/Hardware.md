@@ -26,34 +26,36 @@ Below is a picture of the Mini-Monitor with the Option 2 cellular Internet conne
 
 The rest of this document provides additional detail on the components that make up the Mini-Monitor and provides additional hardware assembly detail.  Software configuration issues are documented elsewhere in this Wiki.
 
-### Part CO1, Raspberry Pi B+ Computer
+### Part CO1, Raspberry Pi 3 Model B Computer
 
-This is a small Linux computer, available from many different sources.  Here is the [[product website|https://www.raspberrypi.org/]].  The Mini-Monitor will work with the orignal model B, but the model B+ has a more stable internal power system, more USB ports, and a more reliable SD card connector.  The software for the Mini-Monitor has **not** been tested on the new model Raspberry Pi 2 model B.  The SD Card image provided for the Mini-Monitor will not work with that model, as the operating system configuration is slightly different.
+This is a small Linux computer, available from many different sources.  Here is the [[product website|https://www.raspberrypi.org/]].  For new installations, the Pi 3 Model B should be used, although older models may work with the software.
 
 We have been using a simple plastic case for the Pi, many are available and suitable.  The model B+ Pi takes a micro-SD card, and the Mini-Monitor SD card images are meant to fit on an **8 GB micro-SD Card**.  We have typically used cards made by SanDisk.
 
-### Part CR1, Dovado Tiny Cellular Router
-
-
-
-The cellular router shown in the diagram and picture above is a Dovado Tiny router.  The router requires the use of a separate USB Cellular Modem, which is described in the next section.  We have purchased the Tiny router through [WirelessGear](https://wirelessgear.com.au/), located in Australia.  The power supply shipped with the router does not fit US power outlets.  We have addressed this by sharing the Raspberry Pi power supply, PS1, with the Tiny (as discussed later); however, an alternative is to buy a suitable US-configured power supply, such as Super Power Supply AC / DC Adapter Cord 5V 2A (2000ma) 3.5mm x 1.35mm Wall Plug, available through [Amazon](http://www.amazon.com/Super-Power-Supply%C2%AE-Certified-3-5x1-35mm/dp/B00DHR641M) or EBay.  Also, [MovingWiFi](http://movingwifi.com/) out of England sells the Dovado Tiny router with a US power supply as an option, but prices have tended to be higher from this source.
-
-For details on configuring the Dovado Tiny router, please see this article: [[Configuring the Dovado Tiny Cellular Router]].
-
 ### Part CM1, USB Cell Modem
 
-Cellular routers like the Dovado Tiny described above require a separate USB cellular modem in order to operate.  Part CM1 in the above diagram and picture show one such model.  The cellular modem is the radio device that actually communicates with the mobile wireless network and provides a digital interface for that communication.  We have found the following combinations of USB cellular modems and Dovado Tiny firmwares to be effective:
+Both Option 1 and Option 2 require use of a Cellular Modem with a USB interface, pat CM1 in the above diagrams.  The cellular modem is the radio device that actually communicates with the mobile wireless network and provides a digital interface for that communication.
+
+For Option 1 in the diagrams above, the Sierra Wireless 313U modem has provided reliable operation with support for 4G (LTE), 3G, and 2G service from the GCI carrier in Alaska. In late 2016, these modems are available on Ebay for approximately $50.
+
+For the GCI mobile wireless network, which serves many rural Alaskan sites, the cellular modem needs to support the 850 MHz and 1900 MHz frequency bands for 2G (EDGE, GPRS) and 3G (UMTS, HSPA) service.  If the cellular modem supports 4G LTE, it needs to support the LTE AWS Band 4 frequencies, as this is where GCI operates.
+
+For Option2, we have found the following combinations of USB cellular modems and Dovado Tiny firmwares to be effective:
 
 - Huawei E173u-6 3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.
 - Sierra Wireless 313U 4G LTE/3G/2G cellular modem with Tiny firmware versions 7.3.4 operating on the General Communication Inc. (GCI) mobile wireless network.  We have used this modem because we have sometimes found that 2G/3G signal strength was insufficient, and a 4G LTE modem was required.  However, under low signal strength conditions, we have experienced lock ups when using this modem with the Dovado Tiny router, despite enabling the Dovado Connection Tracker.  To remedy this, we have used a [clock timer](http://www.amazon.com/Woods-50007-Indoor-Digital-Settings/dp/B005WQIDHY/ref=pd_bxgy_60_img_y) to reboot the Dovado Tiny on a daily basis.
 
-For the GCI mobile wireless network, which serves many rural Alaskan sites, the cellular modem needs to support the 850 MHz and 1900 MHz frequency bands for 2G (EDGE, GPRS) and 3G (UMTS, HSPA) service.  If the cellular modem supports 4G LTE, it needs to support the LTE AWS Band 4 frequencies, as this is where GCI operates.
-
 As disucssed in the [Design Guidelines Report](../../bmon/wiki/reports/monitoring_system_design_guidelines.pdf), the [Option Cloudgate cellular router](http://www.option.com/#secondPage) has proven to be more reliable than the Dovado Tiny and it has a cellular modem built in; however, it is physically larger and more expensive.
+
+### Part CR1, Dovado Tiny Cellular Router
+
+The cellular router shown in the diagram and picture above is a Dovado Tiny router.  The router requires the use of a separate USB Cellular Modem, which was described in the above section.  We have purchased the Tiny router through [WirelessGear](https://wirelessgear.com.au/), located in Australia.  The power supply shipped with the router does not fit US power outlets.  We have addressed this by sharing the Raspberry Pi power supply, PS1, with the Tiny (as discussed later); however, an alternative is to buy a suitable US-configured power supply, such as Super Power Supply AC / DC Adapter Cord 5V 2A (2000ma) 3.5mm x 1.35mm Wall Plug, available through [Amazon](http://www.amazon.com/Super-Power-Supply%C2%AE-Certified-3-5x1-35mm/dp/B00DHR641M) or EBay.  Also, [MovingWiFi](http://movingwifi.com/) out of England sells the Dovado Tiny router with a US power supply as an option, but prices have tended to be higher from this source.
+
+For details on configuring the Dovado Tiny router, please see this article: [[Configuring the Dovado Tiny Cellular Router]].
 
 ### Part PS1, Power Supply for Raspberry Pi and Dovado Tiny Router
 
-The Power Supply PS1 is used for the Raspberry Pi and for the Dovado Tiny Router.  As mentioned above, it is also possible to provide a separate power supply for the Tiny router, requiring an extra AC outlet on the surge protector and an additional Ferrite core (discussed later) for further surge protection.
+The Power Supply PS1 is used for the Raspberry Pi and for the Dovado Tiny Router if Option 2 is being built.  As mentioned above, it is also possible to provide a separate power supply for the Tiny router, requiring an extra AC outlet on the surge protector and an additional Ferrite core (discussed later) for further surge protection.
 
 The power supply is a wall plug-in type, as shown in the picture below:
 
@@ -61,19 +63,19 @@ The power supply is a wall plug-in type, as shown in the picture below:
 
 We particularly like this [Adafruit 5V 2A power supply](http://www.adafruit.com/products/1995) because it is designed to put out 5.1 VDC, which is still within specification for the USB voltage range.  Because the relatively high current draw of the Raspberry Pi and Tiny router, voltage drop occurs between the power supply and the power-consuming devices.  By starting at a slightly higher 5.1 VDC, the voltage at the devices will stay above minimum requirements.
 
-In order to share the power supply between the Raspberry Pi and the Dovado Tiny router, a Y-splice was made to feed power to both devices.  The power connector for the Tiny router was clipped off the Australian-format power supply and spliced into the Adafruit supply cable, as shown in the picture below.
+In order to share the power supply between the Raspberry Pi and the Dovado Tiny router for Option 2, a Y-splice was made to feed power to both devices.  The power connector for the Tiny router was clipped off the Australian-format power supply and spliced into the Adafruit supply cable, as shown in the picture below.
 
 [[images/ps1_y_junction.jpg]]
 
 This junction occurs inside the Mini-Monitor enclosure, so one cable extends out of the enclosure to the power supply unit.  The snap-on ferrite core is shown in the picture, snapping onto the trunk line back to the power supply.
 
-### Parts F1 - F5, Snap-on Ferrite Cores
+### Parts F1 - F6, Snap-on Ferrite Cores
 
 Mechanical rooms are electrically noisy environments.  Providing surge and noise suppression on cables connecting to the Mini-Monitor is helpful to ensure reliable operation.  One easy addition to cables that help address this problem are snap-on ferrite core filters.  There are five shown in the system diagram above, and they should be mounted in or very close to the Mini-Monitor enclosure.
 
 **F1 and F5** fit on the two different power supply cables.  The power cables are relatively small, and we use **Laird-Signal Integrity Products model 28A0350-0B2** for this application, available from [Digi-Key](http://www.digikey.com/product-search/en?x=0&y=0&lang=en&site=us&keywords=240-2233).
 
-Ferrite cores **F2 - F4** fit on CAT-5/6 type cables and require a larger inner diameter.  For this application we use **Laird-Signal Integrity Products model 28A2025-0A2**, also available from [Digi-Key](http://www.digikey.com/product-search/en?KeyWords=240-2075&WT.z_header=search_go).
+The other cables require Ferrite cores with a larger inner diameter. For these applications we use **Laird-Signal Integrity Products model 28A2025-0A2**, also available from [Digi-Key](http://www.digikey.com/product-search/en?KeyWords=240-2075&WT.z_header=search_go).
 
 ### Burnham Alpine Boiler Interface, Parts CV1 and J1
 
@@ -104,7 +106,7 @@ For more information of the RS232 interface of the AERCO BMS II Boiler manager, 
 
 ### 1-Wire Sensor Interface, Parts CV3 and PS2
 
-1-Wire DS18B20 Temperature sensors and [Analysis North 1-Wire Motor sensors](http://analysisnorth.com) can be read by the Mini-Monitor.  The Analysis North Motor Sensor attaches via high-temperature Velcro to an AC motor, an AC valve, or most any device that emits an AC electromagnetic field, and detects when the device turns On and Off.  For more information on the 1-Wire Bus System, see this [Wikipedia Article](https://en.wikipedia.org/wiki/1-Wire).  To communicate with the 1-wire sensor network, a USB-to-1-wire converter or "Master" is required.  Three different types were tried, and the most suitable and reliable for this application was a converter based on the [HA7S - ASCII TTL 1-Wire Host Adapter SIP](http://www.embeddeddatasystems.com/HA7S--ASCII-TTL-1-Wire-Host-Adapter-SIP_p_23.html).  There is some basic circuit board assembly required to build the converter circuit, and the schematic and assembly is [[documented on this page|One-Wire-Master-Interface-Circuit]].  Analysis North hopes to have small production run of these completed by Fall 2015 for sale to the general public.
+1-Wire DS18B20 Temperature sensors and [Analysis North 1-Wire Motor sensors](http://analysisnorth.com) can be read by the Mini-Monitor.  The Analysis North Motor Sensor attaches via high-temperature Velcro to an AC motor, an AC valve, or most any device that emits an AC electromagnetic field, and detects when the device turns On and Off.  For more information on the 1-Wire Bus System, see this [Wikipedia Article](https://en.wikipedia.org/wiki/1-Wire).  To communicate with the 1-wire sensor network, a USB-to-1-wire converter or "Master" is required.  Three different types were tried, and the most suitable and reliable for this application was a converter based on the [HA7S - ASCII TTL 1-Wire Host Adapter SIP](http://www.embeddeddatasystems.com/HA7S--ASCII-TTL-1-Wire-Host-Adapter-SIP_p_23.html).  The schematic and assembly of this converter is [[documented on this page|One-Wire-Master-Interface-Circuit]].
 
 If the sensor network includes any Analysis North 1-wire motor sensors, a power supply, PS2, must be connected to the CV3 USB-to-1-wire converter.  This power supply supplies power to the 1-wire sensor network; the DS18B20 temperature sensors do not need the power supply, but the Motor Sensors do.  Note, for noise isolation, this power supply **must** be separate from the supply used by the Raspberry Pi and Cellular Router.  The power supply outputs 5 VDC with at least 100 mA of current supplying capacity, the power connector is a 2.1mm x 5.5mm barrel jack (center positive), and a suitable supply is the [CUI EPS050100-P5RP](http://www.digikey.com/product-detail/en/EPS050100-P5RP/T1038-P5RP-ND/2004025).  However, almost any *regulated* 5 VDC supply with correct connector should work.
 
