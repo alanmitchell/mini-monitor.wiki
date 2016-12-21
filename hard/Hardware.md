@@ -2,15 +2,25 @@ This section of the Wiki gives details on the hardware components and interconne
 
 [[images/system_option1.png]]
 
-There are multiple ways that Internet can be provided to the Raspberry Pi computer. The diagrams shown here utilize a cellular data connection to provide Internet.  However, if an Ethernet or a WiFi Internet connection is possible, these are less expensive and typically more reliable than a cellular data connection.
+The Mini-Monitor system needs access to the Internet to post the data collected by the system.  There are a number of options possible for Internet access including:
 
-The components within the dashed box and labeled *Option 1* show the preferred method of providing a cellular data connection to the Raspberry Pi.  A USB Cellular Modem is connected directly to a USB port on the Raspberry Pi.  Configuration of the Modem on the Raspberry Pi is described on the [[Software Install/Configuration Page|Software]].  Connection tracking software on the Pi combined with a reliable Cellular Modem make for a relatively robust Internet connection.  For added reliability, the power to the Pi can be periodically cycled using the Timer Switch (SW1), which is described later.
+- Direct Ethernet connection to an existing building network that has Internet access.
+- Use of a USB WiFi adapter plugged into the Raspberry Pi to access an existing WiFi network.
+- Use of a cellular data connection to provide Internet access through a mobile wireless network, which is the option shown in the diagram and picture above.
+
+More detailed information on Internet access is provided in the [AHFC Building Monitoring System Design Guidelines Report](../../bmon/wiki/reports/monitoring_system_design_guidelines.pdf), Section 3.
+
+The components within the dashed box and labeled *Option 1* show the preferred method of providing a *cellular* data connection to the Raspberry Pi.  A USB Cellular Modem is connected directly to a USB port on the Raspberry Pi.  Configuration of the Modem on the Raspberry Pi is described on the [[Software Install/Configuration Page|Software]].  Connection tracking software on the Pi combined with a reliable Cellular Modem make for a relatively robust Internet connection.  For added reliability, the power to the Pi can be periodically cycled using the Timer Switch (SW1), which is described later.
+
+The diagram below shows an alternative method of providing a cellular Internet connection to the Raspberry Pi.  A cellular router is used in combination with the cellular modem.  The router provides a standard Ethernet connection to the Raspberry Pi.  This Option 2 utilizes more equipment than Option 1 and is therefore more expensive.  Also, we have yet to find a cellular router model that is both inexpensive and that provides a reliable Internet connection.  There is more discussion below under the section Part CR1, Cellular Router.  Option 2 involving a cellular router does offer the advantage of providing a WiFi network for other WiFi-enabled devices such as smart thermostats.
 
 [[images/system_option2.png]]
 
-The picture below shows an assembled version of the Mini-Monitor.  Not all components present in the block diagram are present in this particular Mini-Monitor.  In particular, the CV2, which is used to read data from an AERCO boiler is not present, because an AERCO boiler is not present in this building.  Also, the clamp-on ferrite cores, F1 - F5 are not present in picture.  The two power supplies, PS1 and PS2, are outside of the Mini-Monitor enclosure, so are not shown in the picture.  It is also worth noting that the Mini-Monitor in the picture was constructed with a Raspberry Pi model B computer (component CO1), but all recent Mini-Monitors use the preferred model B+ version of the Raspberry Pi.
+The picture below shows an assembled version of the Mini-Monitor with the Option 1 cellular Internet connection.  Not all components present in the block diagram are present in this particular Mini-Monitor.  In particular, the CV2, which is used to read data from an AERCO boiler is not present, because an AERCO boiler is not present in this building.  Also, the some of the clamp-on ferrite cores, F1 - F4, are not present in picture.  The two power supplies, PS1 and PS2, are outside of the Mini-Monitor enclosure, so are not shown in the picture.  It is also worth noting that the Mini-Monitor in the picture was constructed with a Raspberry Pi model B computer (component CO1), but a new installation of the Mini-Monitor should use the Raspberry Pi 3 Model B.
 
 [[images/mini-monitor1.jpg]]
+
+Below is a picture of the Mini-Monitor with the Option 2 cellular Internet connection involving the cellular router.
 
 [[images/mini-monitor2.jpg]]
 
@@ -24,13 +34,7 @@ We have been using a simple plastic case for the Pi, many are available and suit
 
 ### Part CR1, Dovado Tiny Cellular Router
 
-The Mini-Monitor system needs access to the Internet to post the data collected by the system.  There are a number of options possible for Internet access including:
 
-- Direct Ethernet connection to an existing building network that has Internet access.
-- Use of a USB WiFi adapter plugged into the Raspberry Pi to access an existing WiFi network.
-- Use of a cellular router to provide Internet access through a mobile wireless network, which is the option shown in the diagram and picture above.
-
-More detailed information on Internet access is provided in the [AHFC Building Monitoring System Design Guidelines Report](../../bmon/wiki/reports/monitoring_system_design_guidelines.pdf), Section 3.
 
 The cellular router shown in the diagram and picture above is a Dovado Tiny router.  The router requires the use of a separate USB Cellular Modem, which is described in the next section.  We have purchased the Tiny router through [WirelessGear](https://wirelessgear.com.au/), located in Australia.  The power supply shipped with the router does not fit US power outlets.  We have addressed this by sharing the Raspberry Pi power supply, PS1, with the Tiny (as discussed later); however, an alternative is to buy a suitable US-configured power supply, such as Super Power Supply AC / DC Adapter Cord 5V 2A (2000ma) 3.5mm x 1.35mm Wall Plug, available through [Amazon](http://www.amazon.com/Super-Power-Supply%C2%AE-Certified-3-5x1-35mm/dp/B00DHR641M) or EBay.  Also, [MovingWiFi](http://movingwifi.com/) out of England sells the Dovado Tiny router with a US power supply as an option, but prices have tended to be higher from this source.
 
