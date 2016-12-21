@@ -1,6 +1,10 @@
 This section of the Wiki gives details on the hardware components and interconnection required to build a Mini-Monitor system.  The block diagram below shows the main components of the Mini-Monitor system.
 
-[[images/system_diagram1.png]]
+[[images/system_option1.png]]
+
+There are multiple ways that Internet can be provided to the Raspberry Pi computer. The diagrams shown here utilize a cellular data connection to provide Internet.  However, if an Ethernet or a WiFi Internet connection is possible, these are less expensive and typically more reliable than a cellular data connection.
+
+The components within the dashed box and labeled *Option 1* show the preferred method of providing a cellular data connection to the Raspberry Pi.
 
 [[images/system_option2.png]]
 
