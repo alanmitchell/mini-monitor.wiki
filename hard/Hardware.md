@@ -81,9 +81,9 @@ The other cables require Ferrite cores with a larger inner diameter. For these a
 
 Sometimes cellular modems, cellular routers, or the Raspberry Pi may "lock up" and fail to continue operating due to software bugs.  This generally can be remedied by power-cycling the device.  Timer Switch SW1 shown in the above diagrams is an optional device that can be used to improve reliability if software lock-ups are occurring.  The Timer Switch can be programmed to turn Off the Raspberry Pi (and Cellular Modem for Option 2) for one minute and then back On each day or every few days.  The reboot will generally bring the device out of lock-up.  Here are models that will perform the task:
 
-[[Woods 50007 / 500027|https://www.amazon.com/Woods-50007-24-Hour-Digital-Settings/dp/B005WQIDHY/ref=sr_1_1?s=hi&ie=UTF8&qid=1482365792&sr=1-1&keywords=woods+50007]]
+[[Woods 50007 / 50027 24-Hour Digital Timer|https://www.amazon.com/Woods-50007-24-Hour-Digital-Settings/dp/B005WQIDHY/ref=sr_1_1?s=hi&ie=UTF8&qid=1482365792&sr=1-1&keywords=woods+50007]]
 
-[[Woods 50008| https://www.amazon.com/Woods-50008-Digital-Programmable-Settings/dp/B006LYHEEY/ref=pd_sim_60_10?_encoding=UTF8&psc=1&refRID=BXSRCQXK95HM7K3EB6AE]]
+[[Woods 50008 7-Day Digital Timer| https://www.amazon.com/Woods-50008-Digital-Programmable-Settings/dp/B006LYHEEY/ref=pd_sim_60_10?_encoding=UTF8&psc=1&refRID=BXSRCQXK95HM7K3EB6AE]]
 
 ### Burnham Alpine Boiler Interface, Parts CV1 and J1
 
