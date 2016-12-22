@@ -14,9 +14,18 @@ The Raspberry Pi uses an SD card as a solid-state drive for storage of the opera
 
 First unzip the file to extract a '.img' file, which is the SD card image. Use the [instructions here](https://www.raspberrypi.org/documentation/installation/installing-images/) under the "WRITING AN IMAGE TO THE SD CARD" heading to write the image to an 8 GB micro-SD card, if you are using a Raspberry Pi B+, 2 or 3; or a standard 8 GB SD card for the older model B Pi.
 
+### Setup Internet Access
+
+The SD card has a partition that is readable on a Windows PC, Mac, or Linux computer.  On a Windows PC it will show up as a drive labeled "boot".  There are some configuration files on this partition that need attention before running the Mini-Monitor.  The first issue to address is setting up Internet Access.  
+
+In the `pi_logger/` directory on the SD card is a shell script file called `start_inet`.  This file is executed when the Pi starts up, and its purpose is to start Internet access for methods of Internet access that do not start automatically.  If the Internet access is being provided via an Ethernet connection to the Pi, no special Internet startup command are needed; in this case `start_inet` should contain no commands.  A blank script file is available at `pi_logger/inet_scripts/start_inet.NULL`, and this file can be copied onto `pi_logger/start_inet`. This is also the appropriate set up for an Ethernet connection to a Cellular Router, Option 2 on [[Hardware page|Hardware]].
+
+The same blank `start_inet` file can be used when Internet Access is being provided via WiFi (either the built-in WiFi adapter in the Raspberry Pi 3 or a WiFi USB dongle).  For more details on setting up a WiFi connection for the Raspberry Pi, see https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md.
+
+
 ### Configure Settings File for your Application
 
-Once you have created the SD card, the next step is to edit the special Mini-Monitor Settings file on the SD card to configure the software for your application.  The SD card has a partition that is readable on a Windows PC, Mac, or Linux computer.  On a Windows PC it will show up as a drive labeled "boot".  On that drive, you will find the Mini-Monitor Settings file at this file path (when actually running on the Pi, the path is `/boot/pi_logger/settings.py`:
+The next step is to edit the special Mini-Monitor Settings file on the SD card to configure the software for your application. On that drive, you will find the Mini-Monitor Settings file at this file path (when actually running on the Pi, the path is `/boot/pi_logger/settings.py`:
 
     <drive letter>:\pi_logger\settings.py
 
