@@ -54,6 +54,8 @@ The `READ_INTERVAL` setting controls how often the Mini-Monitor reads the sensor
 
 For sensors or readings that are state values, such as On/Off readings or perhaps a Fault Code, every change of state that occurs in the 10 minute interval is posted as a separate reading value, appropriately timestamped.  The last state recorded in the interval is also posted, even if no change occurred in the interval.
 
+Note that these settings do *not* apply to separate processes that post sensor data directly to the Mini-Monitor MQTT broker; the settings apply only to the Sensor Reader Classes described in a following section.  As an example, the Utility Meter Reader script is a separate process that posts directly to the MQTT broker; it has a separate interval setting found near the bottom of the Settings file and described later in this document.
+
 #### Settings related to Posting to a BMON Server
 
 ```python
