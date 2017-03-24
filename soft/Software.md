@@ -61,7 +61,12 @@ REBOOT_DAYS = 2
 
 The Mini-Monitor can be configured to automatically reboot itself every so often, which can add to the stability of the system when unforeseen problems are occurring.  The value is expressed in days, and we have typically chosen to reboot every two days.
 
+#### Settings related to Posting to a BMON Server
+
 ```python
+# Set following to True to enable posting to a BMON server
+ENABLE_BMON_POST = True
+
 # URL to post readings to, and required storage key
 # An example BMON URL is "https://bms.ahfc.us"
 # The Store Key can be any string with no spaces
@@ -69,7 +74,9 @@ POST_URL = '[BMON URL goes here]/readingdb/reading/store/'
 POST_STORE_KEY = 'Store Key Goes Here'
 ```
 
-The `POST_URL` is the Internet URL where the Mini-Monitor will post its data.  For a BMON web-based sensor system, a sample URL is `https://bms.ahfc.us/readingdb/reading/store/`.  The particular BMON system you are posting to has a secret storage key, which should be entered as the `POST_STORE_KEY` setting.
+`ENABLE_BMON_POST` should be set to `True` to have the Mini-Monitor post data to a BMON server. The `POST_URL` is the Internet URL where the Mini-Monitor will post its data.  For a BMON web-based sensor system, a sample URL is `https://bms.ahfc.us/readingdb/reading/store/`.  The particular BMON system you are posting to has a secret storage key, which should be entered as the `POST_STORE_KEY` setting.
+
+#### Sensor Reader Classes
 
 ```python
 # A list of sensor reader classes goes here
@@ -94,6 +101,8 @@ Do not change anything else in this section other than adding or removing '#' sy
 
 More detail is provided on each reader type in the [[Available Sensor Readers]] document.  That document explains what values are read and reported by the various readers.
 
+#### Settings related to Logging Errors, Warnings, and Operational Information
+
 ```python
 # This controls what messages will actually get logged in the system log
 # 'Logging' here does *not* refer to sensor logging; this is error and debug
@@ -108,6 +117,8 @@ LOG_LEVEL = logging.INFO
 UPLOAD_LOGS = True
 ```
 
+#### Settings related to Recording Data from a Sensaphone
+
 These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, instead, logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The `UPLOAD_LOGS` setting can either be `True` or `False`.  If `True` the system log files will be uploaded to an Analysis North server (the Mini-Monitor software developer), every time the system reboots.  This will facilitate debugging if problems are occurring.  However, Analysis North, but not other Internet users, will see the secret storage key associated with your BMON system, if that is of concern.
 
 ```python
@@ -118,6 +129,32 @@ SENSAPHONE_HOST_IP = '10.30.5.77'
 
 This final setting is only necessary if you are using the SensaphoneReader class.  The IMS-4000 host IP address should be entered in this section, using single quotes.  Ensure that the device has access to the network where the IP address is located.
 
+#### Settings related to Recording Transmissions from Utility Meters
+
+```python
+# Set to True to enable the meter reader
+ENABLE_METER_READER = False
+
+# A Python list of the Meter IDs you wish to capture and post.
+# If you leave this list blank, i.e. [], all received Meter IDs 
+# will be posted.
+METER_IDS = [1234, 6523, 1894]
+
+# The minimum number of minutes between postings. If you set
+# this too low, the resolution of the posted meter reading delta
+# will be low.
+METER_POST_INTERVAL = 30  # minutes
+```
+
+These settings are for the script that can receive meter reading transmissions from certain Utility meters.  See the [[Hardware page|Hardware]] for the necessary Mini-Monitor hardware.  Also, further discussion of the values posted by this script is on the [[Available Sensor Readers]] page.
+
+The `ENABLE_METER_READER` setting must be True to enable reading of utility meter transmissions.  `METER_IDS` is a Python list containing the Meter IDs of the meters you wish to record; if the list is empty, i.e. [], all received meter readings will be recorded.  You can generally find the Meter ID number on the meter nameplate, as shown in this picture:
+
+[[images/meter_id.jpg]]
+
+Note that you can identify the meter IDs being received by setting `METER_IDS` to an empty list, setting the `LOG_LEVEL`  to `logging.DEBUG` and then inspecting the `/var/log/meter_reader.log` file on the Raspberry Pi.  Each received meter transmission will be listed there with three fields:  timestamp, meter ID, meter reading value.
+
+`METER_POST_INTERVAL` is the minimum number of minutes between meter readings that are used to create a recorded/posted value.  As explained on the [[Available Sensor Readers]]page, the script posts the amount of the change in the utility meter value, so if this `METER_POST_INTERVAL` is too short, a low resolution change value will be reported.
 
 ### Upgrade Mini-Monitor Software to Newest Release
 
