@@ -110,16 +110,11 @@ More detail is provided on each reader type in the [[Available Sensor Readers]] 
 # Levels in order from least to greatest severity are:  DEBUG, INFO, WARNING, 
 # ERROR, CRITICAL
 LOG_LEVEL = logging.INFO
-
-# If True, log files will be uploaded to analysisnorth.com at boot up.
-# Set to False otherwise.
-# See /pi_logger/scripts/upload_logs.py for details.
-UPLOAD_LOGS = True
 ```
 
-#### Settings related to Recording Data from a Sensaphone
+These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, instead, logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The main log file is located on the Raspberry Pi at `/var/log/pi_log.log`.  Other log files associated with the Mini-Monitor are: `/var/log/pi_cron.log`, `/var/log/mqtt_to_bmon.log`, `/var/log/meter_reader.log`, and `/var/log/mosquitto.log`.  All of these files, except `mosquitto.log` are affected by the `LOG_LEVEL` setting.
 
-These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, instead, logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The `UPLOAD_LOGS` setting can either be `True` or `False`.  If `True` the system log files will be uploaded to an Analysis North server (the Mini-Monitor software developer), every time the system reboots.  This will facilitate debugging if problems are occurring.  However, Analysis North, but not other Internet users, will see the secret storage key associated with your BMON system, if that is of concern.
+#### Settings related to Recording Data from a Sensaphone
 
 ```python
 # If you are using the sensaphone.SensaphoneReader reader, then you need
@@ -152,9 +147,9 @@ The `ENABLE_METER_READER` setting must be True to enable reading of utility mete
 
 [[images/meter_id.jpg]]
 
-Note that you can identify the meter IDs being received by setting `METER_IDS` to an empty list, setting the `LOG_LEVEL`  to `logging.DEBUG` and then inspecting the `/var/log/meter_reader.log` file on the Raspberry Pi.  Each received meter transmission will be listed there with three fields:  timestamp, meter ID, meter reading value.
+Note that you can identify the meter IDs being received by setting `METER_IDS` to an empty list, setting the `LOG_LEVEL`  to `logging.DEBUG`, and then inspecting the `/var/log/meter_reader.log` file on the Raspberry Pi.  Each received meter transmission will be listed there with three fields:  timestamp, meter ID, meter reading value.
 
-`METER_POST_INTERVAL` is the minimum number of minutes between meter readings that are used to create a recorded/posted value.  As explained on the [[Available Sensor Readers]]page, the script posts the amount of the change in the utility meter value, so if this `METER_POST_INTERVAL` is too short, a low resolution change value will be reported.
+`METER_POST_INTERVAL` is the minimum number of minutes between meter readings that are used to create a recorded/posted value.  As explained on the [[Available Sensor Readers]] page, the script posts the amount of the change in the utility meter value, so if this `METER_POST_INTERVAL` is too short, a low resolution change value will be reported.
 
 ### Upgrade Mini-Monitor Software to Newest Release
 
