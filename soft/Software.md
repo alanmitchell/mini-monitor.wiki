@@ -54,13 +54,6 @@ The `READ_INTERVAL` setting controls how often the Mini-Monitor reads the sensor
 
 For sensors or readings that are state values, such as On/Off readings or perhaps a Fault Code, every change of state that occurs in the 10 minute interval is posted as a separate reading value, appropriately timestamped.  The last state recorded in the interval is also posted, even if no change occurred in the interval.
 
-```python
-# Number of days of uptime between forced reboots.  Set to 0 to never reboot.
-REBOOT_DAYS = 2
-```
-
-The Mini-Monitor can be configured to automatically reboot itself every so often, which can add to the stability of the system when unforeseen problems are occurring.  The value is expressed in days, and we have typically chosen to reboot every two days.
-
 #### Settings related to Posting to a BMON Server
 
 ```python
@@ -100,6 +93,23 @@ The `READERS` setting holds a list of sensor reading code segments that are need
 Do not change anything else in this section other than adding or removing '#' symbols from the beginning of reader lines.
 
 More detail is provided on each reader type in the [[Available Sensor Readers]] document.  That document explains what values are read and reported by the various readers.
+
+#### Settings related to Mini-Monitor Health
+
+```python
+# Number of days of uptime between forced reboots.  Set to 0 to never reboot.
+REBOOT_DAYS = 2
+
+# Reboots if Error Count is too high
+CHECK_ERROR_CT = False
+
+# Reboots if Last Post was too long ago
+CHECK_LAST_POST = False
+```
+
+The Mini-Monitor can be configured to automatically reboot itself every so often, which can add to the stability of the system when unforeseen problems are occurring.  The value of `REBOOT_DAYS` is expressed in days, and we have typically chosen to reboot every two days.  If the setting is set to 0, the Mini-Monitor will never intentionally reboot.
+
+If `CHECK_ERROR_CT` is set to True, the Mini-Monitor will reboot if the number of errors occurring in the application are too high.  If `CHECK_LAST_POST` is True, a reboot will occur if the Mini-Monitor is not successfully posting readings to the BMON server.
 
 #### Settings related to Logging Errors, Warnings, and Operational Information
 
