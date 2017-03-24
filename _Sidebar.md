@@ -1,9 +1,9 @@
-#[[Home]]
+# [[Home]]
 
-##[[Software]]
+## [[Software]]
 
-##[[Hardware]]
+## [[Hardware]]
 
-##[[Developers]]
+## [[Developers]]
 
-##[[Contact Info]]
+## [[Contact Info]]

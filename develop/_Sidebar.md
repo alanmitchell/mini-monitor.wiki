@@ -1,3 +1,3 @@
-#[[Home|Home]] > [[Developers|Developers]]
+# [[Home|Home]] > [[Developers|Developers]]
 - [[Notes for Developers|Developers]]
 - [[Relevant Manuals]]
