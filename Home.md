@@ -10,6 +10,7 @@ The Mini-Monitor software is data acquisition software that runs on a [Raspberry
 
 - [Maxim DS18B20 1-Wire Temperature Sensors](http://www.maximintegrated.com/en/products/analog/sensors-and-sensor-interface/DS18B20.html)
 - Sensors utilizing the [Maxim DS2406 1-Wire chip](http://www.maximintegrated.com/en/products/digital/memory-products/DS2406.html) to sense the On/Off state of a device.  [Analysis North](http://analysisnorth.com) sells an easily-installed motor/pump/zone valve/gas valve sensor utilizing this chip that can interface to the Mini-Monitor through the 1-Wire network.
+- Utility meters (gas, electric, water) that transmit their meter readings using the Itron ERT radio format.
 - [Burnham Alpine Boilers](http://www.usboiler.net/product/alpine-high-efficiency-condensing-gas-boiler.html) utilizing the Sage controller.  The Mini-Monitor interfaces to the boiler via the boiler's RS485 Modbus interface and extracts numerous sensor and state values from the boiler.
 - The [AERCO BMS II Boiler controller](http://www.aerco.com/Products/Accessories/Controls/BMS-II-Model-5R5-384), which controls a set of AERCO boilers.  The Raspberry Pi interfaces via a serial RS232 MODBUS interface.
 - Thermistors connected to a [Labjack U3 data acquisition board](http://labjack.com/u3).
