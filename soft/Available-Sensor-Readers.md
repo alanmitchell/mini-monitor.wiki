@@ -1,5 +1,9 @@
 This document summarizes the Sensor Reader classes that are currently available for the Mini-Monitor.  Each of these classes knows how to read data from a particular type of device.  As described on the main [[Software]] page, a Reader is enabled in the `READERS` variable found in the Mini-Monitor settings file.
 
+Starting with Version 1.7, Mini-Monitor has an additional method to acquire sensor data, separate from the Sensor Reader classes described in the prior paragraph. Scripts or programs can be written that publish data to the Mini-Monitor MQTT broker (for more about the MQTT broker, see the [[Notes for Developers|Developers]].  That sensor data is then posted directly to a BMON server, without the use of a Reader class.  This technique is used to read data from Utility Meters, and that Utility Meter script is described below, in a section beyond the Reader descriptions.
+
+## Sensor Reader Classes
+
 Each section below describes a Reader and lists the sensor information that is returned by the Reader.  For each sensor read by the Reader, the following information is returned:
 
 **Sensor ID**:  This is a string ID that identifies the particular sensor being read.
@@ -12,7 +16,7 @@ Each section below describes a Reader and lists the sensor information that is r
 - **STATE**: STATE values are discrete values that indicate that the sensor is in a particular mode or state.  Examples include On/Off switch values, or alarm states for a particular device.  During one logging period, the Mini-Monitor will Post a reading to BMON for every time the sensor state value changed.  In addition, the Mini-Monitor will always post the last state value read during the logging period.
 - **COUNTER**: A sensor having a Reading Type of COUNTER is a one that accumulates a count of some quantity, e.g. energy used or gallons of flow.  For COUNTER sensors, the Mini-Monitor will post the last counter value read during a logging period.
 
-Here are the currently available Sensor Readers:
+Following are the currently available Sensor Readers.
 
 ### 1-Wire Sensor Reader
 
@@ -107,3 +111,17 @@ This Reader reports some basic information about the Mini-Monitor hardware and s
 ### Other Sensor Readers
 
 There are a number of other sensor readers that have been created for specific projects and not documented here in detail.  Those Readers include ones for reading thermistors connected to a [Labjack U3 data acquisition board](http://labjack.com/u3) and reading gauge air pressure measured by an [Energy Conservatory DG-700 Pressure Gauge](http://products.energyconservatory.com/dg-700-pressure-and-flow-gauge/).  You can find these in the [`readers` directory of the project code](../tree/master/readers).
+
+## Scripts that Post Data directly to the MQTT Broker
+
+### Script to Read Utility Meter Radio Transmissions
+
+The Mini-Monitor is able to read Utility meters (natural gas, electric, and water) that utilize the Itron ERT radio transmission format to broadcast their readings in the 900 MHz ISM band to meter readers driving through the neighborhood.  The hardware required for receiving these transmissions is described on the [[Hardware page|Hardware]].  To enable and configure the Meter Reading script, see the [[this page describing Mini-Monitor settings|Software]].
+
+Utility meters generally are counters that accumulate the total amount of gas, electricity, or water consumed.  Instead of reporting this cumulative amount, this script determines the rate of change of the meter and reports that value, expressed in change in meter reading per hour.  For example, if a natural gas meter reads 10,123 cubic feet at Noon and then reads 10,145 cubic feet at 12:30 pm, the change in reading was 22 cubic feet and it occurred over a half hour period.  The script will report a value of 44 cubic feet per hour, since this is the rate of change expressed using an hourly time base.  The BMON server software can utilize a Transform function to translate that value into BTU/hour, if desired (the Transform function would be: val * 1000.0, if the gas contains 1,000 Btus/cubic foot).
+
+Here is the summary table showing the fields reported by the script.  An example of a Sensor ID for an installation with a `LOGGER_ID` of `123main` would be `123main_32707556`.  The `32707556` is the ID of the meter, which is generally found on the nameplate of the meter.
+
+| Sensor ID | Value | Reading Type |
+|-----------|-------|--------------|
+\<LOGGER_ID\>_\<METER_ID\> | Meter Reading Change per Hour | VALUE
