@@ -112,7 +112,7 @@ More detail is provided on each reader type in the [[Available Sensor Readers]] 
 LOG_LEVEL = logging.INFO
 ```
 
-These two settings control how Error and Debug logging operates in the Mini-Monitor.  The settings are not referring to *sensor* logging, instead, logging related to how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The main log file is located on the Raspberry Pi at `/var/log/pi_log.log`.  Other log files associated with the Mini-Monitor are: `/var/log/pi_cron.log`, `/var/log/mqtt_to_bmon.log`, `/var/log/meter_reader.log`, and `/var/log/mosquitto.log`.  All of these files, except `mosquitto.log` are affected by the `LOG_LEVEL` setting.
+This setting controls how Error and Debug logging operates in the Mini-Monitor.  The setting is not related to *sensor* logging, instead, is relates to logging of how the program code is operating.  The `LOG_LEVEL` setting determines how many events are recorded into the log file.  We normally run this at the `logging.INFO` level, but when debugging a problem, more information will be logged with the `logging.DEBUG` value.  The main log file is located on the Raspberry Pi at `/var/log/pi_log.log`.  Other log files associated with the Mini-Monitor are: `/var/log/pi_cron.log`, `/var/log/mqtt_to_bmon.log`, `/var/log/meter_reader.log`, and `/var/log/mosquitto.log`.  All of these files, except `mosquitto.log` are affected by the `LOG_LEVEL` setting.
 
 #### Settings related to Recording Data from a Sensaphone
 
