@@ -120,6 +120,15 @@ If the sensor network includes any Analysis North 1-wire motor sensors, a power 
 
 The 1-wire sensors are connected in a daisy chain configuration using CAT-5/6 patch cords and RJ45 splitters to form the network.  See the [[1-wire Sensors and Cabling]] page for more important detail on the sensors and their interconnection.
 
+### SDR Radio for Utility Meter Reading, Part CV4
+The Mini-Monitor is able to read Utility meters (natural gas, electric, and water) that utilize the Itron ERT radio transmission format to broadcast their readings in the 900 MHz ISM band to meter readers driving through the neighborhood.  The hardware required to receive these transmissions is shown as CV4 in the System Diagram at the top of this document.  This part is a Software Defined Radio utilizing a RTL2832U radio chip and a R820T2 Tuner chip, interfaced through the Mini-Monitor USB port.  Examples of this radio device that have been tested with the Mini-Monitor are:
+
+- [RTL-SDR Blog Software Defined Radio](https://www.amazon.com/RTL-SDR-Blog-RTL2832U-Software-Telescopic/dp/B011HVUEME/)
+- [NooElec NESCR Mini 2+](https://www.amazon.com/NooElec-NESDR-Mini-Receiver-RTL2832U/dp/B00VZ1AWQA/)
+- [NooElec NESCR SMArt Premium RTL-SDR ](https://www.amazon.com/NooElec-NESDR-SMArt-Enclosure-R820T2-Based/dp/B01GDN1T4S/)
+
+To enable and configure the recording of utility meter readings, certain settings must be made in the [[Mini-Monitor Settings file|Software]].
+
 ### Surge Protector
 
 For further protection from power quality issues, the two power supplies, PS1 and PS2, are plugged into a surge protector, typically mounted adjacent to the Mini-Monitor enclosure.  Unless a third power supply is needed due to not sharing PS1 between the Raspberry Pi and the Dovado cellular router, a two outlet surge protector is sufficient.  We use the [Tripp Lite ISOBAR2-6 available from Amazon](http://www.amazon.com/Tripp-Lite-ISOBAR2-6-Outlet-Protector/dp/B0000510Z9/).  This model lineup also has a four outlet version, if needed.
