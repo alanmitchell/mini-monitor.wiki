@@ -10,15 +10,17 @@ Each of these three steps is described in more detail in the following sections.
 
 The Raspberry Pi uses an SD card as a solid-state drive for storage of the operating system and all programs and user data.  We have made a complete image of the SD card containing the Raspbian Linux Operating System and the entire Mini-Monitor software application.  You can download a zipped version of this image from the link below.  The file is about 1 GB in size so will take some time to download.
 
-[Mini-Monitor SD Card Image (0.6 GB)](http://analysisnorth.com/mini_monitor/mini_monitor_sd_2016-07-21.zip)
+[Mini-Monitor SD Card Image (1.0 GB)](http://analysisnorth.com/mini_monitor/mini_monitor_sd_2017-03-27.zip)
 
 First unzip the file to extract a '.img' file, which is the SD card image. Use the [instructions here](https://www.raspberrypi.org/documentation/installation/installing-images/) under the "WRITING AN IMAGE TO THE SD CARD" heading to write the image to an 8 GB micro-SD card, if you are using a Raspberry Pi B+, 2 or 3; or a standard 8 GB SD card for the older model B Pi.
 
 ### Setup Internet Access
 
-The SD card has a partition that is readable on a Windows PC, Mac, or Linux computer.  On a Windows PC it will show up as a drive labeled "boot".  There are some configuration files on this partition that need attention before running the Mini-Monitor.  The first issue to address is setting up Internet Access.  
+The SD card has a partition that is readable on a Windows PC, Mac, or Linux computer.  On a Windows PC it will show up as a drive labeled "boot".  There are some configuration files on this partition that need attention before running the Mini-Monitor.
 
-In the `pi_logger/` directory on the SD card is a shell script file called `start_inet`.  This file is executed when the Pi starts up, and its purpose is to start Internet access for methods of Internet access that do not start automatically.  If the Internet access is being provided via an Ethernet connection to the Pi, no special Internet startup command are needed; in this case `start_inet` should contain no commands.  A blank script file is available at `pi_logger/inet_scripts/start_inet.NULL`, and this file can be copied onto `pi_logger/start_inet`. This is also the appropriate set up for an Ethernet connection to a Cellular Router, Option 2 on the [[Hardware page|Hardware]].
+Although these files are useable on a Windows PC, they are text files that use the line-ending format used on Linux computers.  It is important to preserve that type of line-ending when editing the files.  The standard Notepad program that comes with the Windows Operating System does *not* preserve Linux line endings. Most text editors used for programming *do* preserve line endings, such as EditPlus or Notepad++.  You need to use one of these editors when editing the files described in this section and the next.
+
+The first issue to address is setting up Internet Access. In the `pi_logger/` directory on the SD card is a shell script file called `start_inet`.  This file is executed when the Pi starts up, and its purpose is to start Internet access for methods of Internet access that do not start automatically.  If the Internet access is being provided via an Ethernet connection to the Pi, no special Internet startup command are needed; in this case `start_inet` should contain no commands.  A blank script file is available at `pi_logger/inet_scripts/start_inet.NULL`, and this file can be copied onto `pi_logger/start_inet`. This is also the appropriate set up for an Ethernet connection to a Cellular Router, Option 2 on the [[Hardware page|Hardware]].
 
 The same blank `start_inet` file can be used when Internet Access is being provided via WiFi (either the built-in WiFi adapter in the Raspberry Pi 3 or a WiFi USB dongle). This is because the Raspberry Pi will take care of establishing the WiFi Internet connection without a special startup script. For more details on setting up a WiFi connection for the Raspberry Pi, see https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md.
 
@@ -28,7 +30,7 @@ The common scenario where a non-blank `start_inet` is required is when a Cellula
 
 The next step is to edit the special Mini-Monitor Settings file on the SD card to configure the software for your application. The settings file is found at `pi_logger/settings.py`. (When actually running on the Pi, the path is `/boot/pi_logger/settings.py`.)
 
-Open this file in a text editor; Windows Notepad will work.  This file is essentially a [Python](https://www.python.org/) code file, but the only types of statements in the file are comments (any text appearing after a "#" symbol) and variable assignment statements, like:
+Open this file in a text editor; see the discussion in the prior section regarding the use of a Text Editor that preserves Linux line endings.  This file is essentially a [Python](https://www.python.org/) code file, but the only types of statements in the file are comments (any text appearing after a "#" symbol) and variable assignment statements, like:
 
 ```python
 LOGGER_ID = 'test'
