@@ -29,7 +29,7 @@ A number of equipment manuals are available that relate to the existing Reader c
 
 So, to add a new type of data source to the Mini-Monitor software, you only need to write a new Reader class and put that class in the `readers` directory.  Then, add the class to the `READERS` variable found in the Settings file, described in the next section.
 
-Alternatively, a separate script can be written, similar to `meter_reader.py` that can acquire sensor readings and directly publish to the MQTT broker.
+Alternatively, a separate script can be written, similar to `meter_reader.py`, that can acquire sensor readings and directly publish them to the MQTT broker.
 
 ### Settings File
 
