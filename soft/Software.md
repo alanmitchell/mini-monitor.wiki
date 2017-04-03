@@ -145,8 +145,6 @@ This final setting is only necessary if you are using the SensaphoneReader class
 ENABLE_METER_READER = False
 
 # A Python list of the Meter IDs you wish to capture and post.
-# If you leave this list blank, i.e. [], all received Meter IDs 
-# will be posted.
 METER_IDS = [1234, 6523, 1894]
 
 # The minimum number of minutes between postings. If you set
@@ -157,11 +155,9 @@ METER_POST_INTERVAL = 30  # minutes
 
 These settings are for the script that can receive meter reading transmissions from certain Utility meters.  See the [[Hardware page|Hardware]] for the necessary Mini-Monitor hardware.  Also, further discussion of the values posted by this script is on the [[Available Sensor Readers]] page.
 
-The `ENABLE_METER_READER` setting must be True to enable reading of utility meter transmissions.  `METER_IDS` is a Python list containing the Meter IDs of the meters you wish to record; if the list is empty, i.e. [], all received meter readings will be recorded.  You can generally find the Meter ID number on the meter nameplate, as shown in this picture:
+The `ENABLE_METER_READER` setting must be True to enable reading of utility meter transmissions.  `METER_IDS` is a Python list containing the Meter IDs of the meters you wish to record. You can generally find the Meter ID number on the meter nameplate, as shown in this picture:
 
 [[images/meter_id.jpg]]
-
-Note that you can identify the meter IDs being received by setting `METER_IDS` to an empty list, setting the `LOG_LEVEL`  to `logging.DEBUG`, and then inspecting the `/var/log/meter_reader.log` file on the Raspberry Pi.  Each received meter transmission will be listed there with three fields:  timestamp, meter ID, meter reading value.
 
 `METER_POST_INTERVAL` is the minimum number of minutes between meter readings that are used to create a recorded/posted value.  As explained on the [[Available Sensor Readers]] page, the script posts the amount of the change in the utility meter value, so if this `METER_POST_INTERVAL` is too short, a low resolution change value will be reported.
 
